@@ -78,8 +78,8 @@ export default function HomePage() {
           script="Stylists"
           items={[
             {
-              name: "Jacob Turner",
-              role: "Creative Director",
+              name: "geraldine fanale",
+              role: "master stylist/owner ",
               imageSrc: "https://img.b2bpic.net/free-photo/confident-young-handsome-barber-wearing-uniform-holding-comb-spray-bottle-looking-side-isolated-green_141793-76940.jpg",
               imageAlt: "Confident young handsome barber wearing uniform holding comb and spray bottle looking at side isolated on green "
             },
