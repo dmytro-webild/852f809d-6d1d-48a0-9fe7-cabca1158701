@@ -9,7 +9,7 @@ import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Person = { name: string; role?: string; imageSrc?: string; imageAlt?: string };
+type Person = { name: string; role?: string; imageSrc?: string; imageAlt?: string; imageClassName?: string };
 
 type TeamFramedPortraitsProps = {
   title?: string;
@@ -60,7 +60,7 @@ const TeamFramedPortraits = ({
               {item.imageSrc ? (
                 <div className="border border-border p-2">
                   <EraArchWindow className="aspect-[3/4] w-full">
-                    <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                    <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" className={cn("absolute inset-0 h-full w-full object-cover", item.imageClassName ?? "object-top")} />
                   </EraArchWindow>
                 </div>
               ) : null}

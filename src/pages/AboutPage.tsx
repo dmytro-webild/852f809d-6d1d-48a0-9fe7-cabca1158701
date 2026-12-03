@@ -62,7 +62,8 @@ export default function AboutPage() {
               name: "Geraldine Fanale",
               role: "Master Stylist & Owner",
               imageSrc: interiorImg1,
-              imageAlt: "Geraldine Fanale inside Hair Finale salon"
+              imageAlt: "Geraldine Fanale inside Hair Finale salon",
+              imageClassName: "object-top"
             }
           ]}
         />
