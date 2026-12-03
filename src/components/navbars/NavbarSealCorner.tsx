@@ -46,7 +46,7 @@ const NavbarSealCorner = ({
       >
         <a href="#" aria-label={brand} className="pointer-events-auto block">
           {logoSrc ? (
-            <img src={logoSrc} alt={brand} className="h-12 sm:h-14 lg:h-16 w-auto max-w-full object-contain filter drop-shadow-sm" />
+            <img src={logoSrc} alt={brand} className="h-14 sm:h-16 lg:h-20 w-auto max-w-full object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] brightness-110 contrast-115" />
           ) : (
             <div className="relative size-[4.5rem] text-white mix-blend-difference">
               <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">

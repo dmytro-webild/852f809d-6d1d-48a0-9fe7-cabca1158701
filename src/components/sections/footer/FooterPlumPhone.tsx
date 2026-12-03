@@ -50,8 +50,8 @@ const FooterPlumPhone = ({
     >
       <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {logoSrc ? (
-          <div className="mb-2 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
-            <img src={logoSrc} alt={brand} className="h-16 sm:h-20 lg:h-24 w-auto max-w-full max-h-28 object-contain" />
+          <div className="mb-2 flex justify-center items-center w-full max-w-[380px] mx-auto px-2">
+            <img src={logoSrc} alt={brand} className="h-20 sm:h-28 lg:h-32 w-auto max-w-full max-h-36 object-contain filter drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] brightness-110 contrast-120 saturate-110" />
           </div>
         ) : (
           <svg aria-hidden="true" viewBox="0 0 40 40" className="h-10 w-10 text-current">
