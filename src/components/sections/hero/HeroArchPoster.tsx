@@ -20,9 +20,9 @@ type HeroArchPosterProps = {
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
 const EASE_DIVE: [number, number, number, number] = [0.6, 0, 0, 1];
-const RISE_AT = 3.5;
-const DIVE_AT = 7.5;
-const INTRO_END = 10.0;
+const RISE_AT = 2.0;
+const DIVE_AT = 4.5;
+const INTRO_END = 6.0;
 const OPEN = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
 
 const archAt = (W: number, top: number, width: number) => {
