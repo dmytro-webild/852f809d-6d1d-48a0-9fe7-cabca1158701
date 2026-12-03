@@ -16,6 +16,8 @@ type TeamFramedPortraitsProps = {
   script?: string;
   items?: Person[];
   logoSrc?: string;
+  subtitle?: string;
+  email?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -29,6 +31,8 @@ const TeamFramedPortraits = ({
     { name: "Geraldine Fanale", role: "Master Stylist & Owner" },
   ],
   logoSrc,
+  subtitle,
+  email,
   ariaLabel,
   className,
 }: TeamFramedPortraitsProps) => {
@@ -44,8 +48,18 @@ const TeamFramedPortraits = ({
     >
       <div className="mx-auto w-[var(--container)]">
         {logoSrc && (
-          <div className="mb-6 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
+          <div className="mb-6 flex flex-col items-center justify-center w-full max-w-[360px] mx-auto px-2 text-center">
             <img src={logoSrc} alt="Hair Finale" className="h-14 sm:h-16 lg:h-20 w-auto max-w-full max-h-24 object-contain" />
+            {subtitle && (
+              <p className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+                {subtitle}
+              </p>
+            )}
+            {email && (
+              <a href={`mailto:${email}`} className="mt-1 text-xs sm:text-sm text-foreground/80 hover:text-accent transition-colors font-medium">
+                {email}
+              </a>
+            )}
           </div>
         )}
         <EraTitle text={title} script={script} rule />

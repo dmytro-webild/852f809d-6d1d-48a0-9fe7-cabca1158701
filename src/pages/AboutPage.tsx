@@ -56,6 +56,8 @@ export default function AboutPage() {
         <TeamFramedPortraits
           title="Master Crafts"
           logoSrc="https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796337844550-ec83quyc.png"
+          subtitle="Goldwell Concept Salon"
+          email="hairfanale@gmail.com"
           script="Stylist"
           items={[
             {

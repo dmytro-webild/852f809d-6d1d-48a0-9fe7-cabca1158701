@@ -15,6 +15,7 @@ type FooterPlumPhoneProps = {
   legal?: string;
   brand?: string;
   logoSrc?: string;
+  subtitle?: string;
   toTopText?: string;
   ariaLabel?: string;
   className?: string;
@@ -36,6 +37,7 @@ const FooterPlumPhone = ({
   legal = "Villa Solenne. All rights reserved.",
   brand = "Villa Solenne",
   logoSrc,
+  subtitle,
   toTopText = "To top",
   ariaLabel,
   className,
@@ -50,8 +52,13 @@ const FooterPlumPhone = ({
     >
       <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
         {logoSrc ? (
-          <div className="mb-2 flex justify-center items-center w-full max-w-[380px] mx-auto px-2">
+          <div className="mb-2 flex flex-col items-center justify-center w-full max-w-[380px] mx-auto px-2">
             <img src={logoSrc} alt={brand} className="h-20 sm:h-28 lg:h-32 w-auto max-w-full max-h-36 object-contain filter drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] brightness-110 contrast-120 saturate-110" />
+            {subtitle && (
+              <p className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+                {subtitle}
+              </p>
+            )}
           </div>
         ) : (
           <svg aria-hidden="true" viewBox="0 0 40 40" className="h-10 w-10 text-current">

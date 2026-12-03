@@ -18,6 +18,7 @@ export default function HomePage() {
         <HeroArchPoster
           title=""
           logoSrc={logoUrl}
+          subtitle="Goldwell Concept Salon"
           script="Rochester"
           labelLeft="Precision Cuts"
           labelRight="Custom Color"
@@ -40,34 +41,64 @@ export default function HomePage() {
         <ServicesNightList
           items={[
             {
-              title: "Precision cuts",
-              description: "Tailored haircuts designed around your structure and style. From $65.",
+              title: "Shampoo & Set — $30",
+              description: "$30 — Classic shampoo, conditioning treatment, and set for soft, elegant volume.",
               imageSrc: interiorImg1,
-              imageAlt: "Hair Finale salon interior styling station"
+              imageAlt: "Shampoo & Set at Hair Finale"
             },
             {
-              title: "Color mastery",
-              description: "Hand-painted balayage, subtle grey coverage, and rich tones. From $120.",
+              title: "Blow & Style — $30",
+              description: "$30 — Professional blow dry and tailored finishing style for any occasion.",
               imageSrc: interiorImg2,
-              imageAlt: "Hair Finale salon interior seating and color area"
+              imageAlt: "Blow & Style at Hair Finale"
             },
             {
-              title: "Hair treatments",
-              description: "Intense moisture masks and keratin smoothing for soft hair. From $45.",
+              title: "Haircut — $35+",
+              description: "$35+ (pending length) — Precision hair cut customized to your hair length and texture.",
               imageSrc: interiorImg1,
-              imageAlt: "Hair Finale salon interior styling station"
+              imageAlt: "Haircut at Hair Finale"
             },
             {
-              title: "Blowout and style",
-              description: "Professional blowouts and custom evening styling for any occasion.",
+              title: "Haircut & Style — $45+",
+              description: "$45+ — Custom haircut paired with full blowout and signature style.",
               imageSrc: interiorImg2,
-              imageAlt: "Hair Finale salon interior seating and color area"
+              imageAlt: "Haircut & Style at Hair Finale"
             },
             {
-              title: "Waxing & treatments",
-              description: "Professional waxing services and scalp treatments available Tuesday thru Saturday.",
+              title: "Men's Haircut — $20",
+              description: "$20 — Sharp, classic or contemporary men's haircut and styling.",
               imageSrc: interiorImg1,
-              imageAlt: "Hair Finale salon interior styling station"
+              imageAlt: "Men's Haircut at Hair Finale"
+            },
+            {
+              title: "Perm & Style — $90",
+              description: "$90 — Custom permanent wave texture treatment and complete styling.",
+              imageSrc: interiorImg2,
+              imageAlt: "Perm & Style at Hair Finale"
+            },
+            {
+              title: "Hi-Lites - Full Head — $85+",
+              description: "$85+ — Full head dimensional highlights with custom tone balancing.",
+              imageSrc: interiorImg1,
+              imageAlt: "Full Head Hi-Lites at Hair Finale"
+            },
+            {
+              title: "Hi-Lites - Partial Head — $95+",
+              description: "$95+ — Goldwell Topchic partial head highlights for vibrant, targeted dimension.",
+              imageSrc: interiorImg2,
+              imageAlt: "Goldwell Topchic Partial Head Hi-Lites at Hair Finale"
+            },
+            {
+              title: "Color Retouch w/ Style — $70+",
+              description: "$70+ — Color Retouch & Color Balancing with Style.",
+              imageSrc: interiorImg1,
+              imageAlt: "Color Retouch & Color Balancing with Style at Hair Finale"
+            },
+            {
+              title: "Color Retouch w/ Cut & Style — $90+",
+              description: "$90+ (per section) — Color Retouch & Color Balancing with Haircut & Style.",
+              imageSrc: interiorImg2,
+              imageAlt: "Color Retouch & Color Balancing with Haircut & Style at Hair Finale"
             }
           ]}
           cta={{
@@ -81,6 +112,8 @@ export default function HomePage() {
         <TeamFramedPortraits
           title="Crafted hands, individual focus"
           logoSrc="https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796337844550-ec83quyc.png"
+          subtitle="Goldwell Concept Salon"
+          email="hairfanale@gmail.com"
           script="Stylist"
           items={[
             {
@@ -144,7 +177,7 @@ export default function HomePage() {
           items={[
             {
               title: "HOW DO I RESERVE AN APPOINTMENT?",
-              description: "Call our Rochester salon at (585) 225-3440 or email hello@hairfinale.com to schedule your preferred date and time."
+              description: "Call our Rochester salon at (585) 225-3440 or email hairfanale@gmail.com to schedule your preferred date and time."
             },
             {
               title: "WHERE IS HAIR FINALE LOCATED?",
