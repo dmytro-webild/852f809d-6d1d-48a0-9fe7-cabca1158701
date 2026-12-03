@@ -6,7 +6,6 @@ import Media from "@/components/kit/Media";
 export default function AboutPage() {
   const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396660-lghouffi.jpg";
   const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
-  const logoUrl = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796337525376-wtrb1kd0.png";
 
   return (
     <div className="pt-24 pb-16">
@@ -56,7 +55,7 @@ export default function AboutPage() {
       <div id="team-framed-portraits" data-webild-section="TeamFramedPortraits" data-webild-section-id="TeamFramedPortraits-1" data-section="team-framed-portraits">
         <TeamFramedPortraits
           title="Master Crafts"
-          logoSrc={logoUrl}
+          logoSrc="https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796337844550-ec83quyc.png"
           script="Stylist"
           items={[
             {
