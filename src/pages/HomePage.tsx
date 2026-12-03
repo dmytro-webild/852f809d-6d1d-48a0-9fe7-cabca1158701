@@ -16,7 +16,7 @@ export default function HomePage() {
     <>
       <div id="hero" data-webild-section="HeroArchPoster" data-webild-section-id="HeroArchPoster-1" data-section="hero" className="contents" data-scene>
         <HeroArchPoster
-          title="Hair Finale"
+          title=""
           logoSrc={logoUrl}
           script="Rochester"
           labelLeft="Precision Cuts"
