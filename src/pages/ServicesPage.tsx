@@ -2,7 +2,7 @@ import ServicesNightList from "@/components/sections/features/ServicesNightList"
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function ServicesPage() {
-  const salonInsideImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
+  const salonInsideImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825466-wzznz004.jpg";
 
   const servicesList = [
     {
