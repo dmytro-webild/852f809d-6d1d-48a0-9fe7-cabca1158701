@@ -2,81 +2,80 @@ import ServicesNightList from "@/components/sections/features/ServicesNightList"
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function ServicesPage() {
-  const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
-  const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
+  const salonInsideImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
 
   const servicesList = [
     {
       name: "Shampoo & Set",
       price: "$30",
       description: "Classic shampoo, deep conditioning treatment, and set for soft, elegant volume.",
-      imageSrc: interiorImg1,
-      imageAlt: "Shampoo & Set at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Blow & Style",
       price: "$30",
       description: "Professional blow dry and tailored finishing style for any occasion.",
-      imageSrc: interiorImg2,
-      imageAlt: "Blow & Style at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Haircut",
       price: "$35+",
       note: "(pending length)",
       description: "Precision hair cut customized to your hair length and structure.",
-      imageSrc: interiorImg1,
-      imageAlt: "Haircut at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Haircut & Style",
       price: "$45+",
       description: "Custom haircut paired with a full blowout and signature style.",
-      imageSrc: interiorImg2,
-      imageAlt: "Haircut & Style at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Men's Haircut",
       price: "$20",
       description: "Sharp, classic or contemporary men's haircut and styling.",
-      imageSrc: interiorImg1,
-      imageAlt: "Men's Haircut at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Perm & Style",
       price: "$90",
       description: "Custom permanent wave texture treatment and complete styling.",
-      imageSrc: interiorImg2,
-      imageAlt: "Perm & Style at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Hi-Lites - full head",
       price: "$85+",
       description: "Full head dimensional highlights with custom tone balancing.",
-      imageSrc: interiorImg1,
-      imageAlt: "Full Head Hi-Lites at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Hi-Lites - partial head Goldwell Topchic",
       price: "$95+",
       description: "Goldwell Topchic partial head highlights for vibrant, targeted color and dimension.",
-      imageSrc: interiorImg2,
-      imageAlt: "Goldwell Topchic Partial Head Hi-Lites at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Color Retouch & Color Balancing with Style",
       price: "$70+",
       description: "Root color retouching and color balancing finished with professional styling.",
-      imageSrc: interiorImg1,
-      imageAlt: "Color Retouch & Color Balancing with Style at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     },
     {
       name: "Color Retouch & Color Balancing with Haircut & Style",
       price: "$90+",
       note: "(per section)",
       description: "Complete color retouch, color balancing, custom haircut, and finished style.",
-      imageSrc: interiorImg2,
-      imageAlt: "Color Retouch & Color Balancing with Haircut & Style at Hair Finale"
+      imageSrc: salonInsideImg,
+      imageAlt: "Inside of Hair Finale salon"
     }
   ];
 
@@ -149,8 +148,8 @@ export default function ServicesPage() {
         <ContactPlumForm
           title="Reserve your appointment"
           script="Contact"
-          imageSrc={interiorImg2}
-          imageAlt="Hair Finale interior seating lounge"
+          imageSrc={salonInsideImg}
+          imageAlt="Inside of Hair Finale salon"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
             { label: "Hours", value: "Tuesday - Saturday" },

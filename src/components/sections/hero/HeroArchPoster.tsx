@@ -20,9 +20,9 @@ type HeroArchPosterProps = {
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
 const EASE_DIVE: [number, number, number, number] = [0.6, 0, 0, 1];
-const RISE_AT = 1.9;
-const DIVE_AT = 3.8;
-const INTRO_END = 5.2;
+const RISE_AT = 3.5;
+const DIVE_AT = 7.5;
+const INTRO_END = 10.0;
 const OPEN = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
 
 const archAt = (W: number, top: number, width: number) => {
@@ -64,7 +64,7 @@ const HeroArchPoster = ({
   });
   const track = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
-  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 1.4))));
+  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 2.2))));
   const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
   const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
   const mx = useMotionValue(0);
@@ -118,7 +118,7 @@ const HeroArchPoster = ({
     ));
 
   return (
-    <section ref={track} aria-label="Hero" className="relative z-0 h-[140vh] bg-deep text-deep-foreground">
+    <section ref={track} aria-label="Hero" className="relative z-0 h-[220vh] bg-deep text-deep-foreground">
       <div className="sticky top-0 h-svh overflow-hidden">
         {!done && (
           <motion.div
