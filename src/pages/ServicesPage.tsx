@@ -1,6 +1,5 @@
 import ServicesNightList from "@/components/sections/features/ServicesNightList";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
-import Media from "@/components/kit/Media";
 
 export default function ServicesPage() {
   const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
@@ -128,32 +127,6 @@ export default function ServicesPage() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Interior Gallery Highlights */}
-      <section className="px-6 py-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-border/50">
-            <Media
-              src={interiorImg1}
-              alt="Hair Finale styling station interior view"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
-              <span className="text-white font-medium text-lg"></span>
-            </div>
-          </div>
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-border/50">
-            <Media
-              src={interiorImg2}
-              alt="Hair Finale seating lounge and interior view"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
-              <span className="text-white font-medium text-lg">Lounge & Waiting Area</span>
-            </div>
-          </div>
         </div>
       </section>
 
