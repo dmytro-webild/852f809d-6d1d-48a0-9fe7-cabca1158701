@@ -4,7 +4,7 @@ import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 import Media from "@/components/kit/Media";
 
 export default function AboutPage() {
-  const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396660-lghouffi.jpg";
+  const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796339055913-gpuvxicl.jpg";
   const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
 
   return (
