@@ -51,8 +51,8 @@ const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; 
 
 const TestimonialPhotoQuote = ({
   items = DEFAULT_ITEMS,
-  imageSrc = "https://images.pexels.com/photos/18222953/pexels-photo-18222953.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "White villa with bougainvillea",
+  imageSrc,
+  imageAlt = "",
   logoSrc,
   ariaLabel = "Guest words",
 }: TestimonialPhotoQuoteProps) => {
@@ -62,10 +62,14 @@ const TestimonialPhotoQuote = ({
 
   return (
     <section ref={sectionRef} aria-label={ariaLabel} className="relative -mb-[100svh] text-white">
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-center" />
-        <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
+      <div className="sticky top-0 h-svh overflow-hidden bg-deep">
+        {imageSrc && (
+          <>
+            <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-center" />
+            <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
+          </>
+        )}
       </div>
       <div className="relative -mt-[100svh]">
         {items.map((item, i) => (
