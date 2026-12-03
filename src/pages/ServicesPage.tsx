@@ -141,7 +141,7 @@ export default function ServicesPage() {
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
-              <span className="text-white font-medium text-lg">Styling Stations & Mirrors</span>
+              <span className="text-white font-medium text-lg"></span>
             </div>
           </div>
           <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-border/50">
