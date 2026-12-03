@@ -44,8 +44,8 @@ const TeamFramedPortraits = ({
     >
       <div className="mx-auto w-[var(--container)]">
         {logoSrc && (
-          <div className="mb-6 flex justify-center">
-            <img src={logoSrc} alt="Hair Finale" className="h-10 lg:h-14 w-auto object-contain" />
+          <div className="mb-6 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
+            <img src={logoSrc} alt="Hair Finale" className="h-14 sm:h-16 lg:h-20 w-auto max-w-full max-h-24 object-contain" />
           </div>
         )}
         <EraTitle text={title} script={script} rule />
