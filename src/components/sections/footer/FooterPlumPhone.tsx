@@ -14,6 +14,7 @@ type FooterPlumPhoneProps = {
   columns?: FooterColumn[];
   legal?: string;
   brand?: string;
+  logoSrc?: string;
   toTopText?: string;
   ariaLabel?: string;
   className?: string;
@@ -34,6 +35,7 @@ const FooterPlumPhone = ({
   columns = defaultColumns,
   legal = "Villa Solenne. All rights reserved.",
   brand = "Villa Solenne",
+  logoSrc,
   toTopText = "To top",
   ariaLabel,
   className,
@@ -47,10 +49,14 @@ const FooterPlumPhone = ({
       className={cn("relative z-10 bg-deep pt-[var(--section-space)] pb-[clamp(1.5rem,3vw,2.5rem)] text-deep-foreground", className)}
     >
       <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
-        <svg aria-hidden="true" viewBox="0 0 40 40" className="h-10 w-10 text-current">
-          <path d="M20 4 V36 M4 20 H36 M8.7 8.7 L31.3 31.3 M31.3 8.7 L8.7 31.3" stroke="currentColor" strokeWidth={1} strokeLinecap="round" fill="none" />
-          <circle cx="20" cy="20" r="3" stroke="currentColor" strokeWidth={1} fill="none" />
-        </svg>
+        {logoSrc ? (
+          <img src={logoSrc} alt={brand} className="h-14 lg:h-16 w-auto object-contain filter invert contrast-200" />
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 40 40" className="h-10 w-10 text-current">
+            <path d="M20 4 V36 M4 20 H36 M8.7 8.7 L31.3 31.3 M31.3 8.7 L8.7 31.3" stroke="currentColor" strokeWidth={1} strokeLinecap="round" fill="none" />
+            <circle cx="20" cy="20" r="3" stroke="currentColor" strokeWidth={1} fill="none" />
+          </svg>
+        )}
         <p className="mt-6 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70">{brand}</p>
         <motion.div initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.3 }} className="mt-[clamp(2rem,5vw,4rem)] overflow-hidden pb-[0.06em]">
           <motion.a

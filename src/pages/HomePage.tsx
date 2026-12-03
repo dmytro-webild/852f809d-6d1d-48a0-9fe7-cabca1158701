@@ -7,6 +7,9 @@ import FaqPlusAccordion from "@/components/sections/faq/FaqPlusAccordion";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function HomePage() {
+  const interiorImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825466-wzznz004.jpg";
+  const storefrontImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
+
   return (
     <>
       <div id="hero" data-webild-section="HeroArchPoster" data-webild-section-id="HeroArchPoster-1" data-section="hero" className="contents" data-scene>
@@ -16,12 +19,13 @@ export default function HomePage() {
           labelLeft="Precision Cuts"
           labelRight="Custom Color"
           marquee={[
+            "Est. 1969",
             "Expert Cuts",
             "Custom Color",
             "Luxury Care"
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/tools-profession-hairdresser_23-2150668439.jpg"
-          imageAlt="professional hair salon equipment"
+          imageSrc={interiorImg}
+          imageAlt="Hair Finale salon interior seating and styling environment"
           cta={{
             text: "Call to Book",
             href: "#contact-plum-form"
@@ -57,14 +61,14 @@ export default function HomePage() {
               imageAlt: "hairdresser blow drying client hair"
             },
             {
-              title: "Scalp therapy",
-              description: "Revitalizing scalp massages and deep conditioning treatments.",
-              imageSrc: "https://img.b2bpic.net/free-photo/person-enjoying-scalp-massage-spa_23-2151454757.jpg",
-              imageAlt: "woman receiving a scalp massage"
+              title: "Waxing & treatments",
+              description: "Professional waxing services and scalp treatments available Tuesday thru Saturday.",
+              imageSrc: interiorImg,
+              imageAlt: "Hair Finale salon interior styling stations"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/female-hairdresser-cutting-hair-bearded-hipster-male-saloon_613910-5643.jpg"
-          imageAlt="Female hairdresser cutting hair of bearded hipster male in a saloon."
+          imageSrc={interiorImg}
+          imageAlt="Hair Finale interior salon environment"
           cta={{
             text: "Contact salon",
             href: "#contact-plum-form"
@@ -79,7 +83,9 @@ export default function HomePage() {
           items={[
             {
               name: "Geraldine Fanale",
-              role: "Master Stylist & Owner"
+              role: "Master Stylist & Owner",
+              imageSrc: interiorImg,
+              imageAlt: "Geraldine Fanale at Hair Finale salon"
             }
           ]}
         />
@@ -89,7 +95,7 @@ export default function HomePage() {
         <TestimonialPhotoQuote
           items={[
             {
-              quote: "The balayage service transformed my hair while keeping it healthy. The Rochester team is so attentive.",
+              quote: "The balayage service transformed my hair while keeping it healthy. Geraldine is so attentive.",
               name: "Hannah Webb",
               role: "Color Client"
             },
@@ -99,8 +105,8 @@ export default function HomePage() {
               role: "Regular Client"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/medium-shot-man-getting-haircut_23-2150665440.jpg"
-          imageAlt="Medium shot man getting a haircut"
+          imageSrc={storefrontImg}
+          imageAlt="The Hair Finale storefront in Rochester NY"
         />
       </div>
 
@@ -110,9 +116,9 @@ export default function HomePage() {
           ariaLabel="Hair Finale metrics and statistics"
           items={[
             {
-              value: 8,
+              value: 50,
               suffix: "+",
-              label: "Years in Rochester"
+              label: "Years in Rochester (Est. 1969)"
             },
             {
               value: 3400,
@@ -134,23 +140,23 @@ export default function HomePage() {
           items={[
             {
               title: "HOW DO I RESERVE AN APPOINTMENT?",
-              description: "Call our Rochester salon at (585) 232-4100 or email hello@hairfinale.com to schedule your preferred date and time with our styling team."
+              description: "Call our Rochester salon at (585) 225-3440 or email hello@hairfinale.com to schedule your preferred date and time."
             },
             {
               title: "WHERE IS HAIR FINALE LOCATED?",
               description: "We are located at 432 Ridge Road West in Rochester, NY, featuring dedicated parking spaces right out front for your convenience."
             },
             {
-              title: "DO YOU OFFER COLOR CONSULTATIONS?",
-              description: "Yes, we offer complimentary 15-minute color consultations to evaluate your hair history, discuss goals, and plan ongoing upkeep."
-            },
-            {
-              title: "WHAT STYLING PRODUCTS DO YOU USE?",
-              description: "We use and stock cruelty-free, professional-grade haircare formulas designed to protect color treated strands and nourish hair health."
+              title: "DO YOU ACCEPT WALK-INS?",
+              description: "Walk-ins are welcome upon availability! For guaranteed times, we recommend calling ahead at (585) 225-3440."
             },
             {
               title: "WHAT ARE YOUR OPERATING HOURS?",
-              description: "Hair Finale is open Tuesday through Saturday from 9:00 AM to 6:00 PM. We are closed on Sundays and Mondays."
+              description: "Hair Finale is open Tuesday through Saturday. We offer haircutting, styling, coloring, and waxing services."
+            },
+            {
+              title: "WHAT STYLING PRODUCTS DO YOU USE?",
+              description: "We stock premium professional haircare and styling products to protect color-treated hair and maintain health."
             }
           ]}
           cta={{
@@ -165,10 +171,19 @@ export default function HomePage() {
         <ContactPlumForm
           title="Book your visit"
           script="Contact"
+          imageSrc={storefrontImg}
+          imageAlt="The Hair Finale storefront window, Est. 1969"
+          details={[
+            { label: "Phone", value: "(585) 225-3440" },
+            { label: "Hours", value: "Tuesday - Saturday (Walk-ins upon availability)" },
+            { label: "Location", value: "432 Ridge Road West, Rochester, NY" },
+            { label: "Established", value: "1969" }
+          ]}
           options={[
             "Haircut consultation",
             "Color treatment",
-            "Styling request"
+            "Styling request",
+            "Waxing service"
           ]}
           submitText="Send message"
           labels={{
