@@ -162,7 +162,7 @@ const HeroArchPoster = ({
                     initial={{ opacity: 0, scale: 0.85 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
-                    className="h-20 sm:h-28 lg:h-36 w-auto max-w-[80vw] object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+                    className="h-24 sm:h-32 lg:h-44 w-auto max-w-[85vw] object-contain filter drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] brightness-110 contrast-120 saturate-110"
                   />
                 ) : (
                   <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
@@ -283,7 +283,7 @@ const HeroArchPoster = ({
                       initial={reduce ? false : { opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.8, delay: start + 0.1 }}
-                      className="h-28 sm:h-36 md:h-48 lg:h-60 xl:h-72 w-auto max-w-[85vw] max-h-[38vh] object-contain filter drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] brightness-105 contrast-105"
+                      className="h-36 sm:h-52 md:h-68 lg:h-84 xl:h-[26rem] 2xl:h-[30rem] w-auto max-w-[90vw] max-h-[50vh] object-contain filter drop-shadow-[0_12px_40px_rgba(0,0,0,0.95)] drop-shadow-[0_0_24px_rgba(255,255,255,0.18)] brightness-115 contrast-125 saturate-110"
                     />
                   ) : (
                     <span className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl uppercase tracking-wider">{title}</span>
