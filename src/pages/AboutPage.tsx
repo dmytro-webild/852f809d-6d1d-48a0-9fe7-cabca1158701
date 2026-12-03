@@ -7,6 +7,7 @@ export default function AboutPage() {
   const portraitImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796339055913-gpuvxicl.jpg";
   const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
   const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
+  const contactFaqPhoto = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796340477734-zjgjomjd.png";
 
   return (
     <div className="pt-24 pb-16">
@@ -99,8 +100,8 @@ export default function AboutPage() {
         <ContactPlumForm
           title="Visit our Rochester salon"
           script="Welcome"
-          imageSrc={interiorImg1}
-          imageAlt="Hair Finale salon styling area"
+          imageSrc={contactFaqPhoto}
+          imageAlt="Hair Finale salon photo"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
             { label: "Hours", value: "Tuesday - Saturday" },
