@@ -5,15 +5,25 @@ import FooterPlumPhone from "@/components/sections/footer/FooterPlumPhone";
 export default function Layout() {
   const logoUrl = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336236134-lvt0p0x7.png";
 
+  const navItems = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "About", href: "/about" },
+    { name: "Testimonials", href: "/testimonials" },
+    { name: "FAQ", href: "/faq" },
+    { name: "Contact", href: "/contact" },
+  ];
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="outline" data-card="frame" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarSealCorner
           brand="Hair Finale"
           logoSrc={logoUrl}
+          navItems={navItems}
           cta={{
             text: "Book Appointment",
-            href: "#contact-plum-form"
+            href: "/contact"
           }}
         />
       </header>
@@ -35,16 +45,16 @@ export default function Layout() {
               title: "Salon",
               links: [
                 {
-                  text: "Overview",
-                  href: "#hero"
+                  text: "Home",
+                  href: "/"
                 },
                 {
                   text: "Services",
-                  href: "#services"
+                  href: "/services"
                 },
                 {
-                  text: "Stylists",
-                  href: "#team-framed-portraits"
+                  text: "About & Stylists",
+                  href: "/about"
                 }
               ]
             },
@@ -53,15 +63,11 @@ export default function Layout() {
               links: [
                 {
                   text: "Client Stories",
-                  href: "#testimonial"
-                },
-                {
-                  text: "Our Experience",
-                  href: "#metrics-plus-count"
+                  href: "/testimonials"
                 },
                 {
                   text: "Appointment FAQ",
-                  href: "#faq-plus-accordion"
+                  href: "/faq"
                 }
               ]
             },
@@ -70,7 +76,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Contact Us",
-                  href: "#contact-plum-form"
+                  href: "/contact"
                 },
                 {
                   text: "Instagram",

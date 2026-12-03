@@ -8,6 +8,8 @@ import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function HomePage() {
   const storefrontImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
+  const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396660-lghouffi.jpg";
+  const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
   const logoUrl = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336236134-lvt0p0x7.png";
 
   return (
@@ -39,23 +41,33 @@ export default function HomePage() {
           items={[
             {
               title: "Precision cuts",
-              description: "Tailored haircuts designed around your structure and style. From $65."
+              description: "Tailored haircuts designed around your structure and style. From $65.",
+              imageSrc: interiorImg1,
+              imageAlt: "Hair Finale salon interior styling station"
             },
             {
               title: "Color mastery",
-              description: "Hand-painted balayage, subtle grey coverage, and rich tones. From $120."
+              description: "Hand-painted balayage, subtle grey coverage, and rich tones. From $120.",
+              imageSrc: interiorImg2,
+              imageAlt: "Hair Finale salon interior seating and color area"
             },
             {
               title: "Hair treatments",
-              description: "Intense moisture masks and keratin smoothing for soft hair. From $45."
+              description: "Intense moisture masks and keratin smoothing for soft hair. From $45.",
+              imageSrc: interiorImg1,
+              imageAlt: "Hair Finale salon interior styling station"
             },
             {
               title: "Blowout and style",
-              description: "Professional blowouts and custom evening styling for any occasion."
+              description: "Professional blowouts and custom evening styling for any occasion.",
+              imageSrc: interiorImg2,
+              imageAlt: "Hair Finale salon interior seating and color area"
             },
             {
               title: "Waxing & treatments",
-              description: "Professional waxing services and scalp treatments available Tuesday thru Saturday."
+              description: "Professional waxing services and scalp treatments available Tuesday thru Saturday.",
+              imageSrc: interiorImg1,
+              imageAlt: "Hair Finale salon interior styling station"
             }
           ]}
           cta={{
@@ -73,7 +85,9 @@ export default function HomePage() {
           items={[
             {
               name: "Geraldine Fanale",
-              role: "Master Stylist & Owner"
+              role: "Master Stylist & Owner",
+              imageSrc: interiorImg1,
+              imageAlt: "Geraldine Fanale inside Hair Finale salon"
             }
           ]}
         />
@@ -82,6 +96,8 @@ export default function HomePage() {
       <div id="testimonial" data-webild-section="TestimonialPhotoQuote" data-webild-section-id="TestimonialPhotoQuote-1" data-section="testimonial" data-scene>
         <TestimonialPhotoQuote
           logoSrc={logoUrl}
+          imageSrc={interiorImg2}
+          imageAlt="Hair Finale interior salon view"
           items={[
             {
               quote: "The balayage service transformed my hair while keeping it healthy. Geraldine is so attentive.",
@@ -158,6 +174,8 @@ export default function HomePage() {
         <ContactPlumForm
           title="Book your visit"
           script="Contact"
+          imageSrc={interiorImg1}
+          imageAlt="Hair Finale salon interior styling area"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
             { label: "Hours", value: "Tuesday - Saturday (Walk-ins upon availability)" },
