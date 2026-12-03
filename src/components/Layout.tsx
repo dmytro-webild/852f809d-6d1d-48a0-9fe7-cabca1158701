@@ -1,8 +1,10 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import NavbarSealCorner from "@/components/navbars/NavbarSealCorner";
 import FooterPlumPhone from "@/components/sections/footer/FooterPlumPhone";
 
 export default function Layout() {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
   const logoUrl = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796337525376-wtrb1kd0.png";
 
   const navItems = [
@@ -19,7 +21,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarSealCorner
           brand="Hair Finale"
-          logoSrc={logoUrl}
+          logoSrc={isHomePage ? undefined : logoUrl}
           navItems={navItems}
           cta={{
             text: "Book Appointment",
