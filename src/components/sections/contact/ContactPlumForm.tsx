@@ -97,7 +97,7 @@ const ContactPlumForm = ({
           </motion.form>
         </div>
 
-        <div className="flex flex-col justify-between gap-8">
+        <div className="flex flex-col gap-8">
           {imageSrc && (
             <div className="flex w-full flex-col border border-secondary-foreground/25 p-2 lg:min-h-[28rem] lg:flex-1">
               <EraArchWindow className="aspect-[4/5] w-full lg:aspect-auto lg:flex-1">
@@ -106,7 +106,7 @@ const ContactPlumForm = ({
             </div>
           )}
           {details.length > 0 && (
-            <motion.dl {...fade(0.3)} className={cn("grid grid-cols-1 gap-6 sm:grid-cols-2", !imageSrc && "border border-secondary-foreground/20 p-8 sm:p-10 rounded-[1.25rem] bg-secondary-foreground/5 h-full flex flex-col justify-center")}>
+            <motion.dl {...fade(0.3)} className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {details.map((detail, i) => (
                 <div key={i} className="flex flex-col gap-1.5">
                   <dt className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{detail.label}</dt>

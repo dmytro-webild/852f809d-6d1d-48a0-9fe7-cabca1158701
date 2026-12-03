@@ -47,8 +47,8 @@ const Ring = ({ text, href }: { text: string; href: string }) => (
 
 const ServicesNightList = ({
   items = DEFAULT_ITEMS,
-  imageSrc,
-  imageAlt = "",
+  imageSrc = "https://images.pexels.com/photos/28054874/pexels-photo-28054874.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  imageAlt = "Villa pool at dusk",
   cta,
   ariaLabel,
 }: ServicesNightListProps) => {
@@ -106,25 +106,21 @@ const ServicesNightList = ({
 
   return (
     <section aria-label={ariaLabel ?? "Amenities"} className="relative bg-deep text-white">
-      <div ref={stageRef} className="relative h-svh min-h-[40rem] overflow-hidden bg-gradient-to-br from-card/30 via-deep to-background">
-        {items.map((item, i) => {
-          const src = item.imageSrc ?? imageSrc;
-          if (!src) return null;
-          return (
-            <MotionMedia
-              key={i}
-              src={src}
-              alt={i === active ? (item.imageAlt ?? imageAlt) : ""}
-              aria-hidden={i !== active}
-              loading="lazy"
-              decoding="async"
-              initial={false}
-              animate={{ opacity: i === active ? 1 : 0, scale: i === active ? 1 : 1.08 }}
-              transition={{ opacity: { duration: reduce ? 0 : 1.2, ease: EASE_IN_OUT }, scale: { duration: reduce ? 0 : 1.6, ease: EASE } }}
-              className="absolute inset-0 size-full object-cover object-center"
-            />
-          );
-        })}
+      <div ref={stageRef} className="relative h-svh min-h-[40rem] overflow-hidden">
+        {items.map((item, i) => (
+          <MotionMedia
+            key={i}
+            src={item.imageSrc ?? imageSrc}
+            alt={i === active ? (item.imageAlt ?? imageAlt) : ""}
+            aria-hidden={i !== active}
+            loading="lazy"
+            decoding="async"
+            initial={false}
+            animate={{ opacity: i === active ? 1 : 0, scale: i === active ? 1 : 1.08 }}
+            transition={{ opacity: { duration: reduce ? 0 : 1.2, ease: EASE_IN_OUT }, scale: { duration: reduce ? 0 : 1.6, ease: EASE } }}
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+        ))}
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35),rgb(0_0_0/0.1)_45%,rgb(0_0_0/0.55))]" />
 
         <ul className="absolute left-[var(--gutter)] top-[clamp(6.5rem,16svh,9rem)] flex flex-col gap-[clamp(0.5rem,1vw,0.875rem)] lg:left-auto lg:right-[14vw]">

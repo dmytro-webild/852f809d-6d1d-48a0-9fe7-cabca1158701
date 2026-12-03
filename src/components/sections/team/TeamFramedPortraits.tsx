@@ -57,30 +57,22 @@ const TeamFramedPortraits = ({
         )}>
           {items.map((item, i) => (
             <li key={i} className="flex min-w-0 flex-col gap-4 w-full max-w-sm">
-              {item.imageSrc && (
+              {item.imageSrc ? (
                 <div className="border border-border p-2">
                   <EraArchWindow className="aspect-[3/4] w-full">
                     <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                   </EraArchWindow>
                 </div>
-              )}
+              ) : null}
               <motion.div
                 initial={reduce ? false : "hidden"}
                 whileInView="show"
                 viewport={{ once: true, amount: 0.5 }}
                 className={cn(
-                  "flex flex-col items-center gap-3 text-center",
-                  !item.imageSrc && "border border-border p-8 sm:p-10 bg-card/40 rounded-[1.25rem] justify-center h-full min-h-[160px] shadow-sm"
+                  "flex flex-col items-center gap-2 text-center",
+                  !item.imageSrc && "border border-border p-6 bg-card/30 justify-center h-full min-h-[140px]"
                 )}
               >
-                {!item.imageSrc && (
-                  <div className="size-10 rounded-full border border-border/80 flex items-center justify-center bg-background/60 text-muted-foreground mb-1">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="size-5">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                      <circle cx="12" cy="7" r="4" />
-                    </svg>
-                  </div>
-                )}
                 <div className="overflow-hidden pb-[0.08em]">
                   <motion.h3
                     variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: (i % 4) * 0.08 } } }}
