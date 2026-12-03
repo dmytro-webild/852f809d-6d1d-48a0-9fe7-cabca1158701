@@ -7,10 +7,6 @@ import FaqPlusAccordion from "@/components/sections/faq/FaqPlusAccordion";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function HomePage() {
-  const logoImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825466-cbpb7k42.webp";
-  const interiorImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825466-wzznz004.jpg";
-  const storefrontImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
-
   return (
     <>
       <div id="hero" data-webild-section="HeroArchPoster" data-webild-section-id="HeroArchPoster-1" data-section="hero" className="contents" data-scene>
@@ -25,9 +21,6 @@ export default function HomePage() {
             "Custom Color",
             "Luxury Care"
           ]}
-          logoSrc={logoImg}
-          imageSrc={storefrontImg}
-          imageAlt="The Hair Finale storefront in Rochester, NY"
           cta={{
             text: "Call to Book",
             href: "#contact-plum-form"
@@ -41,36 +34,24 @@ export default function HomePage() {
             {
               title: "Precision cuts",
               description: "Tailored haircuts designed around your structure and style. From $65.",
-              imageSrc: interiorImg,
-              imageAlt: "Hair Finale salon interior haircut station"
             },
             {
               title: "Color mastery",
               description: "Hand-painted balayage, subtle grey coverage, and rich tones. From $120.",
-              imageSrc: interiorImg,
-              imageAlt: "Hair Finale salon interior styling and color lounge"
             },
             {
               title: "Hair treatments",
               description: "Intense moisture masks and keratin smoothing for soft hair. From $45.",
-              imageSrc: interiorImg,
-              imageAlt: "Hair Finale salon interior wash and treatment area"
             },
             {
               title: "Blowout and style",
               description: "Professional blowouts and custom evening styling for any occasion.",
-              imageSrc: interiorImg,
-              imageAlt: "Hair Finale salon interior styling mirrors"
             },
             {
               title: "Waxing & treatments",
               description: "Professional waxing services and scalp treatments available Tuesday thru Saturday.",
-              imageSrc: interiorImg,
-              imageAlt: "Hair Finale salon interior styling stations"
             }
           ]}
-          imageSrc={interiorImg}
-          imageAlt="Hair Finale salon interior environment"
           cta={{
             text: "Contact salon",
             href: "#contact-plum-form"
@@ -80,15 +61,12 @@ export default function HomePage() {
 
       <div id="team-framed-portraits" data-webild-section="TeamFramedPortraits" data-webild-section-id="TeamFramedPortraits-1" data-section="team-framed-portraits">
         <TeamFramedPortraits
-          logoSrc={logoImg}
           title="Crafted hands, individual focus"
           script="Stylist"
           items={[
             {
               name: "Geraldine Fanale",
               role: "Master Stylist & Owner",
-              imageSrc: interiorImg,
-              imageAlt: "Geraldine Fanale at Hair Finale salon"
             }
           ]}
         />
@@ -96,7 +74,6 @@ export default function HomePage() {
 
       <div id="testimonial" data-webild-section="TestimonialPhotoQuote" data-webild-section-id="TestimonialPhotoQuote-1" data-section="testimonial" data-scene>
         <TestimonialPhotoQuote
-          logoSrc={logoImg}
           items={[
             {
               quote: "The balayage service transformed my hair while keeping it healthy. Geraldine is so attentive.",
@@ -109,8 +86,6 @@ export default function HomePage() {
               role: "Regular Client"
             }
           ]}
-          imageSrc={interiorImg}
-          imageAlt="Hair Finale salon interior lounge"
         />
       </div>
 
@@ -175,8 +150,6 @@ export default function HomePage() {
         <ContactPlumForm
           title="Book your visit"
           script="Contact"
-          imageSrc={interiorImg}
-          imageAlt="Hair Finale salon interior environment"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
             { label: "Hours", value: "Tuesday - Saturday (Walk-ins upon availability)" },
