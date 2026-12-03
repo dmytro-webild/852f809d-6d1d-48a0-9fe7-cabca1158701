@@ -39,15 +39,15 @@ const FlowerMark = ({ className }: { className?: string }) => (
 );
 
 const HeroArchPoster = ({
-  title = "Villa Solenne",
-  script = "Sitges",
-  labelLeft = "A place",
-  labelRight = "to return to",
-  marquee = ["By day", "By night"],
-  imageSrc = "https://images.pexels.com/photos/35495060/pexels-photo-35495060.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  title = "Hair Finale",
+  script = "Rochester",
+  labelLeft = "Precision Cuts",
+  labelRight = "Custom Color",
+  marquee = ["Est. 1969", "Expert Cuts", "Custom Color", "Luxury Care"],
+  imageSrc,
   imageAlt = "",
   logoSrc,
-  cta = { text: "Book a stay", href: "#contact" },
+  cta = { text: "Call to Book", href: "#contact-plum-form" },
   intro = true,
   introDelay = 0,
 }: HeroArchPosterProps) => {
@@ -231,21 +231,25 @@ const HeroArchPoster = ({
             initial={opening ? { scale: 0.8, y: "-20vh" } : false}
             animate={{ scale: [0.8, 0.8, 1], y: ["-20vh", "-20vh", "0vh"] }}
             transition={opening ? { duration: INTRO_END, delay: introDelay, times: [0, DIVE_AT / INTRO_END, 1], ease: ["linear", EASE_DIVE] } : { duration: 0 }}
-            className="absolute inset-0 origin-bottom"
+            className="absolute inset-0 origin-bottom bg-gradient-to-b from-card/30 via-deep to-background"
           >
-            <MotionMedia
-              src={imageSrc}
-              alt={imageAlt}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              style={reduce ? undefined : { y: imageY }}
-              className="absolute inset-x-0 top-0 h-[110%] w-full origin-[50%_75%] object-cover object-center"
-            />
-            <div className="absolute inset-x-0 top-0 h-[110%] bg-black/25" />
-            <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-black/25 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-black/25 to-transparent" />
-            <div className="absolute inset-x-0 top-full h-[10%] bg-black/25" />
+            {imageSrc && (
+              <>
+                <MotionMedia
+                  src={imageSrc}
+                  alt={imageAlt}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  style={reduce ? undefined : { y: imageY }}
+                  className="absolute inset-x-0 top-0 h-[110%] w-full origin-[50%_75%] object-cover object-center"
+                />
+                <div className="absolute inset-x-0 top-0 h-[110%] bg-black/25" />
+                <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-black/25 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-black/25 to-transparent" />
+                <div className="absolute inset-x-0 top-full h-[10%] bg-black/25" />
+              </>
+            )}
           </motion.div>
 
           <motion.div

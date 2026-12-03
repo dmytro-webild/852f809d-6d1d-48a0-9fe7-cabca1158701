@@ -51,14 +51,26 @@ const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; 
 
 const TestimonialPhotoQuote = ({
   items = DEFAULT_ITEMS,
-  imageSrc = "https://images.pexels.com/photos/18222953/pexels-photo-18222953.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "White villa with bougainvillea",
+  imageSrc,
+  imageAlt = "",
   logoSrc,
   ariaLabel = "Guest words",
 }: TestimonialPhotoQuoteProps) => {
   const reduce = useReducedMotion() ?? false;
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef, "200%");
+
+  if (!imageSrc) {
+    return (
+      <section ref={sectionRef} aria-label={ariaLabel} className="relative bg-deep text-white py-[var(--section-space)]">
+        <div className="mx-auto w-[var(--container)] space-y-12">
+          {items.map((item, i) => (
+            <Quote key={i} item={item} reduce={reduce} logoSrc={logoSrc} />
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section ref={sectionRef} aria-label={ariaLabel} className="relative -mb-[100svh] text-white">
