@@ -265,14 +265,16 @@ const HeroArchPoster = ({
               </div>
               <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
                 {logoSrc && (
-                  <motion.img
-                    src={logoSrc}
-                    alt={title}
-                    initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, delay: start + 0.1 }}
-                    className="mb-4 h-12 lg:h-16 w-auto object-contain drop-shadow-md"
-                  />
+                  <div className="mb-6 flex justify-center items-center w-full max-w-[320px] lg:max-w-[420px] px-2">
+                    <motion.img
+                      src={logoSrc}
+                      alt={title}
+                      initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.8, delay: start + 0.1 }}
+                      className="h-16 sm:h-20 lg:h-24 w-auto max-w-full max-h-28 object-contain drop-shadow-md"
+                    />
+                  </div>
                 )}
                 <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] lg:text-[length:min(var(--text-display),var(--fit-lg))]">
                   <div aria-hidden="true">
