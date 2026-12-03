@@ -15,6 +15,7 @@ type TeamFramedPortraitsProps = {
   title?: string;
   script?: string;
   items?: Person[];
+  logoSrc?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -27,6 +28,7 @@ const TeamFramedPortraits = ({
   items = [
     { name: "Geraldine Fanale", role: "Master Stylist & Owner" },
   ],
+  logoSrc,
   ariaLabel,
   className,
 }: TeamFramedPortraitsProps) => {
@@ -41,6 +43,11 @@ const TeamFramedPortraits = ({
       className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
     >
       <div className="mx-auto w-[var(--container)]">
+        {logoSrc && (
+          <div className="mb-6 flex justify-center">
+            <img src={logoSrc} alt="Hair Finale" className="h-10 lg:h-14 w-auto object-contain" />
+          </div>
+        )}
         <EraTitle text={title} script={script} rule />
         <ul className={cn(
           "mx-auto mt-[clamp(3rem,6vw,5rem)]",
