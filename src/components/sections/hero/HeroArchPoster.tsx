@@ -72,7 +72,6 @@ const HeroArchPoster = ({
   const words = title.split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map((w) => w.length));
   const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
-  const offsets = words.map((_, wi) => words.slice(0, wi).join("").length);
   const start = opening ? introDelay + DIVE_AT + 0.05 : introDelay;
   const scriptDelay = opening ? introDelay + DIVE_AT + 0.35 : introDelay + words.join("").length * 0.03 + 0.4;
   const restDelay = opening ? introDelay + DIVE_AT + 0.6 : scriptDelay + 0.2;
@@ -155,15 +154,26 @@ const HeroArchPoster = ({
                   {letters(labelLeft, 0.35, 0.04)}
                 </div>
               )}
-              <div className="relative flex flex-col items-center">
-                <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
-                  {words.flatMap((word, wi) => [
-                    <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
-                      {letters(word, 0.2 + wi * 0.12, 0.025)}
-                    </div>,
-                    wi < words.length - 1 ? " " : null,
-                  ])}
-                </div>
+              <div className="relative flex flex-col items-center justify-center">
+                {logoSrc ? (
+                  <motion.img
+                    src={logoSrc}
+                    alt={title}
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
+                    className="h-20 sm:h-28 lg:h-36 w-auto max-w-[80vw] object-contain filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+                  />
+                ) : (
+                  <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
+                    {words.flatMap((word, wi) => [
+                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
+                        {letters(word, 0.2 + wi * 0.12, 0.025)}
+                      </div>,
+                      wi < words.length - 1 ? " " : null,
+                    ])}
+                  </div>
+                )}
                 {script && (
                   <motion.p
                     initial={{ clipPath: "inset(-30% 100% -30% 0%)" }}
@@ -195,7 +205,7 @@ const HeroArchPoster = ({
               transition={{ duration: 0.8, delay: introDelay + 0.6 }}
               className="absolute inset-x-0 bottom-[2rem] flex flex-col items-center gap-1 text-center text-[0.5625rem] font-semibold uppercase tracking-[0.18em] lg:bottom-[2.5rem]"
             >
-              <p>{title}</p>
+              {!logoSrc && <p>{title}</p>}
               <p className="opacity-70">{[labelLeft, labelRight].filter(Boolean).join(" ")}</p>
             </motion.div>
           </motion.div>
@@ -263,38 +273,21 @@ const HeroArchPoster = ({
                   {labelLeft}
                 </motion.p>
               </div>
-              <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
-                {logoSrc && (
-                  <div className="mb-6 flex justify-center items-center w-full max-w-[320px] lg:max-w-[420px] px-2">
+              <div className="relative order-1 col-span-2 flex flex-col items-center justify-center lg:order-2 lg:col-span-1">
+                <h1 aria-label={title} className="flex flex-col items-center justify-center text-center">
+                  <span className="sr-only">{title}</span>
+                  {logoSrc ? (
                     <motion.img
                       src={logoSrc}
                       alt={title}
                       initial={reduce ? false : { opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.8, delay: start + 0.1 }}
-                      className="h-16 sm:h-20 lg:h-24 w-auto max-w-full max-h-28 object-contain drop-shadow-md"
+                      className="h-28 sm:h-36 md:h-48 lg:h-60 xl:h-72 w-auto max-w-[85vw] max-h-[38vh] object-contain filter drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] brightness-105 contrast-105"
                     />
-                  </div>
-                )}
-                <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] lg:text-[length:min(var(--text-display),var(--fit-lg))]">
-                  <div aria-hidden="true">
-                    {words.flatMap((word, wi) => [
-                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
-                        {Array.from(word).map((ch, ci) => (
-                          <motion.div
-                            key={ci}
-                            className="inline-block whitespace-pre"
-                            initial={reduce ? false : { y: "120%" }}
-                            animate={{ y: "0%" }}
-                            transition={{ duration: 0.7, ease: EASE_OUT, delay: start + (offsets[wi] + ci) * 0.025 }}
-                          >
-                            {ch}
-                          </motion.div>
-                        ))}
-                      </div>,
-                      wi < words.length - 1 ? " " : null,
-                    ])}
-                  </div>
+                  ) : (
+                    <span className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl uppercase tracking-wider">{title}</span>
+                  )}
                 </h1>
                 {script && (
                   <motion.p
@@ -302,7 +295,7 @@ const HeroArchPoster = ({
                     initial={reduce ? false : { clipPath: "inset(-20% 100% -20% 0%)" }}
                     animate={{ clipPath: "inset(-20% 0% -20% 0%)" }}
                     transition={{ duration: 0.9, ease: EASE_RISE, delay: scriptDelay }}
-                    className="pointer-events-none mt-[0.1em] self-end whitespace-nowrap font-[family-name:var(--font-script)] text-[length:12.5vw] leading-none normal-case -rotate-6 lg:text-[length:calc(var(--text-display)*0.5)]"
+                    className="pointer-events-none mt-3 self-center whitespace-nowrap font-[family-name:var(--font-script)] text-[length:8vw] sm:text-[length:4.5vw] leading-none normal-case -rotate-3 lg:text-[length:2.5rem] text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
                   >
                     {script}
                   </motion.p>
