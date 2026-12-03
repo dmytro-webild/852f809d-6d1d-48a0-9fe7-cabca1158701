@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { usePreloadImages } from "@/components/kit/kitMotion";
 import { MotionMedia } from "@/components/kit/Media";
@@ -21,6 +21,7 @@ const DEFAULT_ITEMS: Service[] = [
   { title: "Private parking", description: "Covered spaces by the gate, so the car stays out of sight for the whole stay." },
 ];
 
+const STEP_MS = 5000;
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_IN_OUT: [number, number, number, number] = [0.75, 0, 0.25, 1];
 
@@ -52,10 +53,17 @@ const ServicesNightList = ({
   ariaLabel,
 }: ServicesNightListProps) => {
   const stageRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const animRef = useRef<Animation | null>(null);
   usePreloadImages(stageRef, "200%");
   const reduce = useReducedMotion() ?? false;
   const seen = useInView(stageRef, { once: true, amount: 0.5 });
+  const visible = useInView(stageRef, { amount: 0.3 });
+  const [tabVisible, setTabVisible] = useState(true);
   const [active, setActive] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const count = Math.max(items.length, 1);
+  const running = seen && visible && tabVisible && !reduce;
   const current = items[Math.min(active, items.length - 1)];
   const words = (current?.description ?? "").split(" ").filter(Boolean);
   const rise = (delay: number) => ({
@@ -66,23 +74,57 @@ const ServicesNightList = ({
 
   const select = (i: number) => {
     setActive(i);
+    setCycle((c) => c + 1);
   };
 
-  const bgPhoto = items[0]?.imageSrc ?? imageSrc;
+  useEffect(() => {
+    const onChange = () => setTabVisible(!document.hidden);
+    onChange();
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el || reduce || count < 2) return;
+    const anim = el.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: STEP_MS, easing: "linear", fill: "forwards" });
+    anim.pause();
+    anim.onfinish = () => setActive((a) => (a + 1) % count);
+    animRef.current = anim;
+    return () => {
+      anim.cancel();
+      animRef.current = null;
+    };
+  }, [active, cycle, reduce, count]);
+
+  useEffect(() => {
+    const anim = animRef.current;
+    if (!anim) return;
+    if (running) anim.play();
+    else anim.pause();
+  }, [running, active, cycle]);
 
   return (
     <section aria-label={ariaLabel ?? "Amenities"} className="relative bg-deep text-white">
       <div ref={stageRef} className="relative h-svh min-h-[40rem] overflow-hidden">
-        {bgPhoto && (
-          <MotionMedia
-            src={bgPhoto}
-            alt={imageAlt || "Inside of Hair Finale salon"}
-            loading="eager"
-            decoding="async"
-            className="absolute inset-0 size-full object-cover object-center"
-          />
-        )}
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.45),rgb(0_0_0/0.25)_45%,rgb(0_0_0/0.65))]" />
+        {items.map((item, i) => {
+          const src = item.imageSrc ?? imageSrc;
+          return src ? (
+            <MotionMedia
+              key={i}
+              src={src}
+              alt={i === active ? (item.imageAlt ?? imageAlt) : ""}
+              aria-hidden={i !== active}
+              loading="lazy"
+              decoding="async"
+              initial={false}
+              animate={{ opacity: i === active ? 1 : 0, scale: i === active ? 1 : 1.08 }}
+              transition={{ opacity: { duration: reduce ? 0 : 1.2, ease: EASE_IN_OUT }, scale: { duration: reduce ? 0 : 1.6, ease: EASE } }}
+              className="absolute inset-0 size-full object-cover object-center"
+            />
+          ) : null;
+        })}
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35),rgb(0_0_0/0.1)_45%,rgb(0_0_0/0.55))]" />
 
         <ul className={`absolute left-[var(--gutter)] ${items.length > 5 ? "top-[clamp(4.5rem,10svh,6.5rem)] gap-[clamp(0.2rem,0.4vw,0.4rem)] max-h-[60svh] overflow-y-auto pr-3" : "top-[clamp(6.5rem,16svh,9rem)] gap-[clamp(0.5rem,1vw,0.875rem)]"} flex flex-col lg:left-auto lg:right-[10vw]`}>
           {items.map((item, i) => (
@@ -96,11 +138,17 @@ const ServicesNightList = ({
                   type="button"
                   aria-pressed={i === active}
                   onClick={() => select(i)}
-                  className={`relative block cursor-pointer whitespace-nowrap ${items.length > 5 ? "pb-[0.3rem] text-[length:clamp(0.95rem,0.75rem+0.55vw,1.35rem)]" : "pb-[0.6rem] text-[length:clamp(1.75rem,1rem+1.6vw,2.5rem)]"} text-left uppercase leading-[1.1] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100 text-white font-bold" : "opacity-75 text-white hover:opacity-100"}`}
+                  className={`relative block cursor-pointer whitespace-nowrap ${items.length > 5 ? "pb-[0.3rem] text-[length:clamp(0.95rem,0.75rem+0.55vw,1.35rem)]" : "pb-[0.6rem] text-[length:clamp(1.75rem,1rem+1.6vw,2.5rem)]"} text-left uppercase leading-[1.1] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-40"}`}
                 >
                   {item.title}
                   {i === active && (
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-0.5 bg-white" />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-px bg-white/25">
+                      <span
+                        ref={barRef}
+                        className="block h-full origin-left bg-white"
+                        style={{ transform: reduce || count < 2 ? "scaleX(1)" : "scaleX(0)" }}
+                      />
+                    </span>
                   )}
                 </button>
               </motion.h3>
