@@ -80,7 +80,7 @@ export default function HomePage() {
       <div id="team-framed-portraits" data-webild-section="TeamFramedPortraits" data-webild-section-id="TeamFramedPortraits-1" data-section="team-framed-portraits">
         <TeamFramedPortraits
           title="Crafted hands, individual focus"
-          logoSrc={logoUrl}
+          logoSrc="https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796337844550-ec83quyc.png"
           script="Stylist"
           items={[
             {
