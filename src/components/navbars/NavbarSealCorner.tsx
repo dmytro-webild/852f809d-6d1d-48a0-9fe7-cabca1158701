@@ -38,18 +38,17 @@ const NavbarSealCorner = ({
 
   return (
     <>
-      <motion.nav
-        aria-label="Main"
+      <motion.div
         initial={reduce || !delay ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay }}
-        className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
+        className="pointer-events-none fixed left-[var(--gutter)] top-[clamp(0.75rem,2.5vh,1.5rem)] z-50 flex items-center justify-center max-w-[50vw] sm:max-w-[280px]"
       >
-        <a href="#" aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(0.75rem,2.5vh,1.5rem)] flex items-center justify-center max-w-[50vw] sm:max-w-[280px]">
+        <a href="#" aria-label={brand} className="pointer-events-auto block">
           {logoSrc ? (
             <img src={logoSrc} alt={brand} className="h-12 sm:h-14 lg:h-16 w-auto max-w-full object-contain filter drop-shadow-sm" />
           ) : (
-            <div className="relative size-[4.5rem]">
+            <div className="relative size-[4.5rem] text-white mix-blend-difference">
               <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
                 <defs>
                   <path id={ringId} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
@@ -69,7 +68,15 @@ const NavbarSealCorner = ({
             </div>
           )}
         </a>
+      </motion.div>
 
+      <motion.nav
+        aria-label="Main"
+        initial={reduce || !delay ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay }}
+        className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
+      >
         <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]">
           {navItems.length > 0 && (
             <div className="hidden lg:flex items-center gap-4 mr-2">
