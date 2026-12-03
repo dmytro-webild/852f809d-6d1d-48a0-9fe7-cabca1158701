@@ -75,31 +75,11 @@ export default function HomePage() {
       <div id="team-framed-portraits" data-webild-section="TeamFramedPortraits" data-webild-section-id="TeamFramedPortraits-1" data-section="team-framed-portraits">
         <TeamFramedPortraits
           title="Crafted hands, individual focus"
-          script="Stylists"
+          script="Stylist"
           items={[
             {
-              name: "geraldine fanale",
-              role: "master stylist/owner"
-            },
-            {
-              name: "Holly Graham",
-              role: "Senior Colorist"
-            },
-            {
-              name: "Connor Sullivan",
-              role: "Scalp Specialist"
-            },
-            {
-              name: "Molly Murphy",
-              role: "Senior Stylist"
-            },
-            {
-              name: "Owen Hughes",
-              role: "Master Barber"
-            },
-            {
-              name: "Hannah Webb",
-              role: "Color Specialist"
+              name: "Geraldine Fanale",
+              role: "Master Stylist & Owner"
             }
           ]}
         />

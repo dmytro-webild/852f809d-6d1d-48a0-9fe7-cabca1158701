@@ -22,12 +22,10 @@ type TeamFramedPortraitsProps = {
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 const TeamFramedPortraits = ({
-  title = "Our hosts",
-  script = "Family",
+  title = "Our Stylist",
+  script = "Stylist",
   items = [
-    { name: "Elena Marsh", role: "Owner", imageSrc: "https://images.pexels.com/photos/17981389/pexels-photo-17981389.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Portrait of Elena Marsh" },
-    { name: "Daniel Okafor", role: "Head chef", imageSrc: "https://images.pexels.com/photos/6605421/pexels-photo-6605421.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Portrait of Daniel Okafor" },
-    { name: "Marc Soler", role: "Concierge", imageSrc: "https://images.pexels.com/photos/18232479/pexels-photo-18232479.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "Portrait of Marc Soler" },
+    { name: "Geraldine Fanale", role: "Master Stylist & Owner" },
   ],
   ariaLabel,
   className,
@@ -44,9 +42,14 @@ const TeamFramedPortraits = ({
     >
       <div className="mx-auto w-[var(--container)]">
         <EraTitle text={title} script={script} rule />
-        <ul className="mx-auto mt-[clamp(3rem,6vw,5rem)] grid max-w-[64rem] grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3 xl:grid-cols-4">
+        <ul className={cn(
+          "mx-auto mt-[clamp(3rem,6vw,5rem)]",
+          items.length === 1
+            ? "flex justify-center max-w-md mx-auto"
+            : "grid max-w-[64rem] grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3 xl:grid-cols-4"
+        )}>
           {items.map((item, i) => (
-            <li key={i} className="flex min-w-0 flex-col gap-4">
+            <li key={i} className="flex min-w-0 flex-col gap-4 w-full max-w-sm">
               {item.imageSrc ? (
                 <div className="border border-border p-2">
                   <EraArchWindow className="aspect-[3/4] w-full">
