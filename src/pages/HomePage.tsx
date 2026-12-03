@@ -8,12 +8,14 @@ import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function HomePage() {
   const storefrontImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
+  const logoUrl = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336236134-lvt0p0x7.png";
 
   return (
     <>
       <div id="hero" data-webild-section="HeroArchPoster" data-webild-section-id="HeroArchPoster-1" data-section="hero" className="contents" data-scene>
         <HeroArchPoster
           title="Hair Finale"
+          logoSrc={logoUrl}
           script="Rochester"
           labelLeft="Precision Cuts"
           labelRight="Custom Color"
@@ -66,6 +68,7 @@ export default function HomePage() {
       <div id="team-framed-portraits" data-webild-section="TeamFramedPortraits" data-webild-section-id="TeamFramedPortraits-1" data-section="team-framed-portraits">
         <TeamFramedPortraits
           title="Crafted hands, individual focus"
+          logoSrc={logoUrl}
           script="Stylist"
           items={[
             {
@@ -78,6 +81,7 @@ export default function HomePage() {
 
       <div id="testimonial" data-webild-section="TestimonialPhotoQuote" data-webild-section-id="TestimonialPhotoQuote-1" data-section="testimonial" data-scene>
         <TestimonialPhotoQuote
+          logoSrc={logoUrl}
           items={[
             {
               quote: "The balayage service transformed my hair while keeping it healthy. Geraldine is so attentive.",
