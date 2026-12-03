@@ -20,9 +20,9 @@ type HeroArchPosterProps = {
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
 const EASE_DIVE: [number, number, number, number] = [0.6, 0, 0, 1];
-const RISE_AT = 1.05;
-const DIVE_AT = 1.8;
-const INTRO_END = 2.7;
+const RISE_AT = 1.9;
+const DIVE_AT = 3.8;
+const INTRO_END = 5.2;
 const OPEN = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
 
 const archAt = (W: number, top: number, width: number) => {
@@ -64,7 +64,7 @@ const HeroArchPoster = ({
   });
   const track = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
-  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / geo.H)));
+  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 1.4))));
   const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
   const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
   const mx = useMotionValue(0);
@@ -74,9 +74,9 @@ const HeroArchPoster = ({
   const words = title.split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map((w) => w.length));
   const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
-  const start = opening ? introDelay + DIVE_AT + 0.05 : introDelay;
-  const scriptDelay = opening ? introDelay + DIVE_AT + 0.35 : introDelay + words.join("").length * 0.03 + 0.4;
-  const restDelay = opening ? introDelay + DIVE_AT + 0.6 : scriptDelay + 0.2;
+  const start = opening ? introDelay + DIVE_AT + 0.1 : introDelay;
+  const scriptDelay = opening ? introDelay + DIVE_AT + 0.5 : introDelay + words.join("").length * 0.03 + 0.4;
+  const restDelay = opening ? introDelay + DIVE_AT + 0.8 : scriptDelay + 0.2;
   const ticker = marquee.length ? marquee : [""];
 
   const { W, H } = geo;
@@ -118,7 +118,7 @@ const HeroArchPoster = ({
     ));
 
   return (
-    <section ref={track} aria-label="Hero" className="sticky top-0 z-[-1] h-svh bg-deep text-deep-foreground">
+    <section ref={track} aria-label="Hero" className="relative z-0 h-[140vh] bg-deep text-deep-foreground">
       <div className="sticky top-0 h-svh overflow-hidden">
         {!done && (
           <motion.div
