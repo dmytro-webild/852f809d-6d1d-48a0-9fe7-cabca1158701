@@ -71,6 +71,19 @@ const NavbarSealCorner = ({
         </a>
 
         <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]">
+          {navItems.length > 0 && (
+            <div className="hidden lg:flex items-center gap-4 mr-2">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70 px-2 py-1"
+                >
+                  {item.name}
+                </a>
+              ))}
+            </div>
+          )}
           {cta && (
             <a href={cta.href} className="flex h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70">
               {cta.text}
