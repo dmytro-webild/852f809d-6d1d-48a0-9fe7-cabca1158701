@@ -7,6 +7,7 @@ import FaqPlusAccordion from "@/components/sections/faq/FaqPlusAccordion";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function HomePage() {
+  const logoImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825466-cbpb7k42.webp";
   const interiorImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825466-wzznz004.jpg";
   const storefrontImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
 
@@ -24,8 +25,9 @@ export default function HomePage() {
             "Custom Color",
             "Luxury Care"
           ]}
-          imageSrc={interiorImg}
-          imageAlt="Hair Finale salon interior seating and styling environment"
+          logoSrc={logoImg}
+          imageSrc={storefrontImg}
+          imageAlt="The Hair Finale storefront in Rochester, NY"
           cta={{
             text: "Call to Book",
             href: "#contact-plum-form"
@@ -39,26 +41,26 @@ export default function HomePage() {
             {
               title: "Precision cuts",
               description: "Tailored haircuts designed around your structure and style. From $65.",
-              imageSrc: "https://img.b2bpic.net/free-photo/barber-makes-clean-sectioning-before-cuttin-man-s-hair_1304-2759.jpg",
-              imageAlt: "hairdresser combing client hair"
+              imageSrc: interiorImg,
+              imageAlt: "Hair Finale salon interior haircut station"
             },
             {
               title: "Color mastery",
               description: "Hand-painted balayage, subtle grey coverage, and rich tones. From $120.",
-              imageSrc: "https://img.b2bpic.net/free-photo/hairdresser-starting-work-with-client_23-2147769744.jpg",
-              imageAlt: "hairdresser applying color to client"
+              imageSrc: interiorImg,
+              imageAlt: "Hair Finale salon interior styling and color lounge"
             },
             {
               title: "Hair treatments",
               description: "Intense moisture masks and keratin smoothing for soft hair. From $45.",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-hair-process-keratin-treatment_23-2149332442.jpg",
-              imageAlt: "hairdresser washing client hair"
+              imageSrc: interiorImg,
+              imageAlt: "Hair Finale salon interior wash and treatment area"
             },
             {
               title: "Blowout and style",
               description: "Professional blowouts and custom evening styling for any occasion.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-drying-hair-hairsalon_1157-27187.jpg",
-              imageAlt: "hairdresser blow drying client hair"
+              imageSrc: interiorImg,
+              imageAlt: "Hair Finale salon interior styling mirrors"
             },
             {
               title: "Waxing & treatments",
@@ -68,7 +70,7 @@ export default function HomePage() {
             }
           ]}
           imageSrc={interiorImg}
-          imageAlt="Hair Finale interior salon environment"
+          imageAlt="Hair Finale salon interior environment"
           cta={{
             text: "Contact salon",
             href: "#contact-plum-form"
@@ -78,6 +80,7 @@ export default function HomePage() {
 
       <div id="team-framed-portraits" data-webild-section="TeamFramedPortraits" data-webild-section-id="TeamFramedPortraits-1" data-section="team-framed-portraits">
         <TeamFramedPortraits
+          logoSrc={logoImg}
           title="Crafted hands, individual focus"
           script="Stylist"
           items={[
@@ -93,6 +96,7 @@ export default function HomePage() {
 
       <div id="testimonial" data-webild-section="TestimonialPhotoQuote" data-webild-section-id="TestimonialPhotoQuote-1" data-section="testimonial" data-scene>
         <TestimonialPhotoQuote
+          logoSrc={logoImg}
           items={[
             {
               quote: "The balayage service transformed my hair while keeping it healthy. Geraldine is so attentive.",
@@ -105,8 +109,8 @@ export default function HomePage() {
               role: "Regular Client"
             }
           ]}
-          imageSrc={storefrontImg}
-          imageAlt="The Hair Finale storefront in Rochester NY"
+          imageSrc={interiorImg}
+          imageAlt="Hair Finale salon interior lounge"
         />
       </div>
 
@@ -171,8 +175,8 @@ export default function HomePage() {
         <ContactPlumForm
           title="Book your visit"
           script="Contact"
-          imageSrc={storefrontImg}
-          imageAlt="The Hair Finale storefront window, Est. 1969"
+          imageSrc={interiorImg}
+          imageAlt="Hair Finale salon interior environment"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
             { label: "Hours", value: "Tuesday - Saturday (Walk-ins upon availability)" },

@@ -9,6 +9,7 @@ type TestimonialPhotoQuoteProps = {
   items?: Testimonial[];
   imageSrc?: string;
   imageAlt?: string;
+  logoSrc?: string;
   ariaLabel?: string;
 };
 
@@ -16,7 +17,7 @@ const DEFAULT_ITEMS: Testimonial[] = [
   { quote: "We came for three nights and stayed for a week. It felt like a house, not a hotel.", name: "Clara Weiss", role: "Guest from Vienna" },
 ];
 
-const Quote = ({ item, reduce }: { item: Testimonial; reduce: boolean }) => {
+const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; logoSrc?: string }) => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
@@ -24,9 +25,13 @@ const Quote = ({ item, reduce }: { item: Testimonial; reduce: boolean }) => {
   return (
     <figure ref={ref} className="mx-auto flex min-h-svh w-[var(--container)] flex-col items-center justify-center py-[var(--section-space)] text-center">
       <motion.div style={reduce ? undefined : { opacity }} className="flex flex-col items-center">
-        <svg aria-hidden="true" viewBox="0 0 32 24" className="mb-8 h-5 w-7 fill-current opacity-80">
-          <path d="M0 24V14C0 6 4 1 12 0l1 3C8 4 6 7 6 11h6v13H0Zm19 0V14c0-8 4-13 12-14l1 3c-5 1-7 4-7 8h6v13H19Z" />
-        </svg>
+        {logoSrc ? (
+          <img src={logoSrc} alt="Hair Finale" className="mb-6 h-12 lg:h-16 w-auto object-contain filter drop-shadow" />
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 32 24" className="mb-8 h-5 w-7 fill-current opacity-80">
+            <path d="M0 24V14C0 6 4 1 12 0l1 3C8 4 6 7 6 11h6v13H0Zm19 0V14c0-8 4-13 12-14l1 3c-5 1-7 4-7 8h6v13H19Z" />
+          </svg>
+        )}
         <blockquote className="max-w-[48rem]">
           <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] uppercase leading-[1] tracking-[var(--heading-tracking)] text-balance [overflow-wrap:anywhere]">
             {item.quote}
@@ -46,6 +51,7 @@ const TestimonialPhotoQuote = ({
   items = DEFAULT_ITEMS,
   imageSrc = "https://images.pexels.com/photos/18222953/pexels-photo-18222953.jpeg?auto=compress&cs=tinysrgb&w=1600",
   imageAlt = "White villa with bougainvillea",
+  logoSrc,
   ariaLabel = "Guest words",
 }: TestimonialPhotoQuoteProps) => {
   const reduce = useReducedMotion() ?? false;
@@ -61,7 +67,7 @@ const TestimonialPhotoQuote = ({
       </div>
       <div className="relative -mt-[100svh]">
         {items.map((item, i) => (
-          <Quote key={i} item={item} reduce={reduce} />
+          <Quote key={i} item={item} reduce={reduce} logoSrc={logoSrc} />
         ))}
       </div>
       <div aria-hidden="true" className="h-svh" />

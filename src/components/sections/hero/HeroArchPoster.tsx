@@ -10,6 +10,7 @@ type HeroArchPosterProps = {
   marquee?: string[];
   imageSrc?: string;
   imageAlt?: string;
+  logoSrc?: string;
   cta?: { text: string; href: string };
   intro?: boolean;
   introDelay?: number;
@@ -45,6 +46,7 @@ const HeroArchPoster = ({
   marquee = ["By day", "By night"],
   imageSrc = "https://images.pexels.com/photos/35495060/pexels-photo-35495060.jpeg?auto=compress&cs=tinysrgb&w=1920",
   imageAlt = "",
+  logoSrc,
   cta = { text: "Book a stay", href: "#contact" },
   intro = true,
   introDelay = 0,
@@ -262,6 +264,16 @@ const HeroArchPoster = ({
                 </motion.p>
               </div>
               <div className="relative order-1 col-span-2 flex flex-col items-center lg:order-2 lg:col-span-1">
+                {logoSrc && (
+                  <motion.img
+                    src={logoSrc}
+                    alt={title}
+                    initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: start + 0.1 }}
+                    className="mb-4 h-12 lg:h-16 w-auto object-contain drop-shadow-md"
+                  />
+                )}
                 <h1 aria-label={title} style={fit} className="w-min text-center text-[length:min(25vw,var(--fit))] leading-[0.86] lg:text-[length:min(var(--text-display),var(--fit-lg))]">
                   <div aria-hidden="true">
                     {words.flatMap((word, wi) => [
