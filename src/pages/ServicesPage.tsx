@@ -80,19 +80,19 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="pt-24 pb-16">
+    <div className="min-h-screen bg-deep text-white pt-24 pb-16">
       <section className="px-6 py-12 max-w-7xl mx-auto text-center">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] mb-4">
+        <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] mb-4 border border-white/20">
           Goldwell Concept Salon
         </span>
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-4 text-foreground">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-4 text-white">
           Salon Services & Pricing
         </h1>
-        <p className="text-lg sm:text-xl text-foreground/80 max-w-2xl mx-auto font-sans">
+        <p className="text-lg sm:text-xl text-white/90 max-w-2xl mx-auto font-sans">
           Custom haircutting, Goldwell dimensional coloring, styling, and texture treatments tailored for your signature look.
         </p>
-        <p className="mt-2 text-sm text-muted-foreground font-sans">
-          Email: <a href="mailto:hairfanale@gmail.com" className="hover:text-accent underline transition-colors">hairfanale@gmail.com</a> | Call: (585) 225-3440
+        <p className="mt-2 text-sm text-white/80 font-sans">
+          Email: <a href="mailto:hairfanale@gmail.com" className="hover:text-accent underline transition-colors text-white">hairfanale@gmail.com</a> | Call: <span className="text-white">(585) 225-3440</span>
         </p>
       </section>
 
@@ -102,25 +102,25 @@ export default function ServicesPage() {
           {servicesList.map((service, index) => (
             <div
               key={index}
-              className="p-6 rounded-2xl bg-card border border-border shadow-md hover:shadow-lg transition-shadow flex flex-col justify-between"
+              className="p-6 rounded-2xl bg-zinc-900/90 border border-white/15 shadow-xl hover:border-white/30 transition-all flex flex-col justify-between text-white"
             >
               <div>
                 <div className="flex justify-between items-start gap-4 mb-2">
-                  <h3 className="text-xl font-serif font-bold text-foreground">
+                  <h3 className="text-xl font-serif font-bold text-white">
                     {service.name}
                   </h3>
                   <div className="text-right">
-                    <span className="text-xl font-bold text-accent whitespace-nowrap">
+                    <span className="text-xl font-bold text-white whitespace-nowrap">
                       {service.price}
                     </span>
                     {service.note && (
-                      <span className="block text-xs text-muted-foreground whitespace-nowrap">
+                      <span className="block text-xs text-white/70 whitespace-nowrap">
                         {service.note}
                       </span>
                     )}
                   </div>
                 </div>
-                <p className="text-sm text-foreground/70 font-sans">
+                <p className="text-sm text-white/85 font-sans">
                   {service.description}
                 </p>
               </div>
