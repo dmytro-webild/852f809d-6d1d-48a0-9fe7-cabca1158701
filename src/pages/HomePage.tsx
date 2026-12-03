@@ -7,6 +7,7 @@ import FaqPlusAccordion from "@/components/sections/faq/FaqPlusAccordion";
 import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 export default function HomePage() {
+  const portraitImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796339055913-gpuvxicl.jpg";
   const storefrontImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
   const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
   const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
@@ -119,7 +120,7 @@ export default function HomePage() {
             {
               name: "Geraldine Fanale",
               role: "Master Stylist & Owner",
-              imageSrc: interiorImg1,
+              imageSrc: portraitImg,
               imageAlt: "Geraldine Fanale inside Hair Finale salon",
               imageClassName: "object-top"
             }
