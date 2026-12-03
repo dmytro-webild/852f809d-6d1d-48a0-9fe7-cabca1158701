@@ -34,8 +34,9 @@ export default function Layout() {
         <FooterPlumPhone
           brand="Hair Finale"
           logoSrc={logoUrl}
+          subtitle="Goldwell Concept Salon"
           phone="(585) 225-3440"
-          email="hello@hairfinale.com"
+          email="hairfanale@gmail.com"
           address={[
             "432 Ridge Road West",
             "Rochester, NY 14615"

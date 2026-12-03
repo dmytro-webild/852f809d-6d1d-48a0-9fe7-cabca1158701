@@ -6,15 +6,129 @@ export default function ServicesPage() {
   const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796339055913-gpuvxicl.jpg";
   const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
 
+  const servicesList = [
+    {
+      name: "Shampoo & Set",
+      price: "$30",
+      description: "Classic shampoo, deep conditioning treatment, and set for soft, elegant volume.",
+      imageSrc: interiorImg1,
+      imageAlt: "Shampoo & Set at Hair Finale"
+    },
+    {
+      name: "Blow & Style",
+      price: "$30",
+      description: "Professional blow dry and tailored finishing style for any occasion.",
+      imageSrc: interiorImg2,
+      imageAlt: "Blow & Style at Hair Finale"
+    },
+    {
+      name: "Haircut",
+      price: "$35+",
+      note: "(pending length)",
+      description: "Precision hair cut customized to your hair length and structure.",
+      imageSrc: interiorImg1,
+      imageAlt: "Haircut at Hair Finale"
+    },
+    {
+      name: "Haircut & Style",
+      price: "$45+",
+      description: "Custom haircut paired with a full blowout and signature style.",
+      imageSrc: interiorImg2,
+      imageAlt: "Haircut & Style at Hair Finale"
+    },
+    {
+      name: "Men's Haircut",
+      price: "$20",
+      description: "Sharp, classic or contemporary men's haircut and styling.",
+      imageSrc: interiorImg1,
+      imageAlt: "Men's Haircut at Hair Finale"
+    },
+    {
+      name: "Perm & Style",
+      price: "$90",
+      description: "Custom permanent wave texture treatment and complete styling.",
+      imageSrc: interiorImg2,
+      imageAlt: "Perm & Style at Hair Finale"
+    },
+    {
+      name: "Hi-Lites - full head",
+      price: "$85+",
+      description: "Full head dimensional highlights with custom tone balancing.",
+      imageSrc: interiorImg1,
+      imageAlt: "Full Head Hi-Lites at Hair Finale"
+    },
+    {
+      name: "Hi-Lites - partial head Goldwell Topchic",
+      price: "$95+",
+      description: "Goldwell Topchic partial head highlights for vibrant, targeted color and dimension.",
+      imageSrc: interiorImg2,
+      imageAlt: "Goldwell Topchic Partial Head Hi-Lites at Hair Finale"
+    },
+    {
+      name: "Color Retouch & Color Balancing with Style",
+      price: "$70+",
+      description: "Root color retouching and color balancing finished with professional styling.",
+      imageSrc: interiorImg1,
+      imageAlt: "Color Retouch & Color Balancing with Style at Hair Finale"
+    },
+    {
+      name: "Color Retouch & Color Balancing with Haircut & Style",
+      price: "$90+",
+      note: "(per section)",
+      description: "Complete color retouch, color balancing, custom haircut, and finished style.",
+      imageSrc: interiorImg2,
+      imageAlt: "Color Retouch & Color Balancing with Haircut & Style at Hair Finale"
+    }
+  ];
+
   return (
     <div className="pt-24 pb-16">
       <section className="px-6 py-12 max-w-7xl mx-auto text-center">
+        <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] mb-4">
+          Goldwell Concept Salon
+        </span>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-4 text-foreground">
           Salon Services & Pricing
         </h1>
         <p className="text-lg sm:text-xl text-foreground/80 max-w-2xl mx-auto font-sans">
-          Custom haircutting, dimensional coloring, blowouts, and brow treatments tailored for your signature look.
+          Custom haircutting, Goldwell dimensional coloring, styling, and texture treatments tailored for your signature look.
         </p>
+        <p className="mt-2 text-sm text-muted-foreground font-sans">
+          Email: <a href="mailto:hairfanale@gmail.com" className="hover:text-accent underline transition-colors">hairfanale@gmail.com</a> | Call: (585) 225-3440
+        </p>
+      </section>
+
+      {/* Full Menu Grid */}
+      <section className="px-6 py-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+          {servicesList.map((service, index) => (
+            <div
+              key={index}
+              className="p-6 rounded-2xl bg-card border border-border shadow-md hover:shadow-lg transition-shadow flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex justify-between items-start gap-4 mb-2">
+                  <h3 className="text-xl font-serif font-bold text-foreground">
+                    {service.name}
+                  </h3>
+                  <div className="text-right">
+                    <span className="text-xl font-bold text-accent whitespace-nowrap">
+                      {service.price}
+                    </span>
+                    {service.note && (
+                      <span className="block text-xs text-muted-foreground whitespace-nowrap">
+                        {service.note}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <p className="text-sm text-foreground/70 font-sans">
+                  {service.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Interior Gallery Highlights */}
@@ -45,38 +159,12 @@ export default function ServicesPage() {
 
       <div id="services" data-webild-section="ServicesNightList" data-webild-section-id="ServicesNightList-1" data-section="services">
         <ServicesNightList
-          items={[
-            {
-              title: "Precision cuts",
-              description: "Tailored haircuts designed around your structure and style. From $65.",
-              imageSrc: interiorImg1,
-              imageAlt: "Hair Finale salon interior styling station"
-            },
-            {
-              title: "Color mastery",
-              description: "Hand-painted balayage, subtle grey coverage, and rich tones. From $120.",
-              imageSrc: interiorImg2,
-              imageAlt: "Hair Finale salon interior seating and color area"
-            },
-            {
-              title: "Hair treatments",
-              description: "Intense moisture masks and keratin smoothing for soft hair. From $45.",
-              imageSrc: interiorImg1,
-              imageAlt: "Hair Finale salon interior styling station"
-            },
-            {
-              title: "Blowout and style",
-              description: "Professional blowouts and custom evening styling for any occasion.",
-              imageSrc: interiorImg2,
-              imageAlt: "Hair Finale salon interior seating and color area"
-            },
-            {
-              title: "Waxing & treatments",
-              description: "Professional waxing services and scalp treatments available Tuesday thru Saturday.",
-              imageSrc: interiorImg1,
-              imageAlt: "Hair Finale salon interior styling station"
-            }
-          ]}
+          items={servicesList.map((s) => ({
+            title: `${s.name} — ${s.price}`,
+            description: `${s.price} ${s.note ? s.note + " " : ""}— ${s.description}`,
+            imageSrc: s.imageSrc,
+            imageAlt: s.imageAlt
+          }))}
           cta={{
             text: "Book Your Visit",
             href: "/contact"

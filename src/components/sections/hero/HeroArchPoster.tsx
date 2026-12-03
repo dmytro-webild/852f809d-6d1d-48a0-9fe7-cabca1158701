@@ -11,6 +11,7 @@ type HeroArchPosterProps = {
   imageSrc?: string;
   imageAlt?: string;
   logoSrc?: string;
+  subtitle?: string;
   cta?: { text: string; href: string };
   intro?: boolean;
   introDelay?: number;
@@ -47,6 +48,7 @@ const HeroArchPoster = ({
   imageSrc = "https://images.pexels.com/photos/35495060/pexels-photo-35495060.jpeg?auto=compress&cs=tinysrgb&w=1920",
   imageAlt = "",
   logoSrc,
+  subtitle,
   cta = { text: "Book a stay", href: "#contact" },
   intro = true,
   introDelay = 0,
@@ -182,6 +184,16 @@ const HeroArchPoster = ({
                     className="mt-[0.1em] self-end -rotate-6 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-none normal-case"
                   >
                     {script}
+                  </motion.p>
+                )}
+                {subtitle && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.65 }}
+                    className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-accent text-center drop-shadow"
+                  >
+                    {subtitle}
                   </motion.p>
                 )}
                 <div className="absolute top-[calc(100%+clamp(4rem,12vh,7rem))] h-[3.75rem] w-px bg-deep-foreground/15">
