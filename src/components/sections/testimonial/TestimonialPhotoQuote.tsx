@@ -24,12 +24,13 @@ const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; 
 
   return (
     <figure ref={ref} className="mx-auto flex min-h-svh w-[var(--container)] flex-col items-center justify-center py-[var(--section-space)] text-center">
+      {logoSrc && (
+        <div className="mb-6 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
+          <img src={logoSrc} alt="Hair Finale" className="h-14 sm:h-16 lg:h-20 w-auto max-w-full max-h-24 object-contain filter drop-shadow" />
+        </div>
+      )}
       <motion.div style={reduce ? undefined : { opacity }} className="flex flex-col items-center">
-        {logoSrc ? (
-          <div className="mb-6 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
-            <img src={logoSrc} alt="Hair Finale" className="h-14 sm:h-16 lg:h-20 w-auto max-w-full max-h-24 object-contain filter drop-shadow" />
-          </div>
-        ) : (
+        {!logoSrc && (
           <svg aria-hidden="true" viewBox="0 0 32 24" className="mb-8 h-5 w-7 fill-current opacity-80">
             <path d="M0 24V14C0 6 4 1 12 0l1 3C8 4 6 7 6 11h6v13H0Zm19 0V14c0-8 4-13 12-14l1 3c-5 1-7 4-7 8h6v13H19Z" />
           </svg>
