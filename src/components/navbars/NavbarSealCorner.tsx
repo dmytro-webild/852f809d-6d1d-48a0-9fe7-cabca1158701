@@ -8,6 +8,7 @@ type NavItem = { name: string; href: string };
 
 type NavbarSealCornerProps = {
   brand?: string;
+  logoSrc?: string;
   navItems?: NavItem[];
   cta?: { text: string; href: string };
   menuText?: string;
@@ -19,6 +20,7 @@ const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 const NavbarSealCorner = ({
   brand = "Villa Solenne",
+  logoSrc,
   navItems = [],
   cta = { text: "Book a stay", href: "#contact" },
   menuText = "Menu",
@@ -43,23 +45,29 @@ const NavbarSealCorner = ({
         transition={{ duration: 0.8, delay }}
         className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
       >
-        <a href="#" aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem]">
-          <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
-            <defs>
-              <path id={ringId} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
-            </defs>
-            <text fill="currentColor" className="text-[length:var(--text-label)] uppercase tracking-[0.3em]">
-              <textPath href={`#${ringId}`} textLength="236">
-                {ring}
-              </textPath>
-            </text>
-          </svg>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1} className="absolute left-1/2 top-1/2 size-[1.25rem] -translate-x-1/2 -translate-y-1/2">
-            {[0, 45, 90, 135].map((deg) => (
-              <path key={deg} d="M12 1 V23" transform={`rotate(${deg} 12 12)`} />
-            ))}
-            <circle cx="12" cy="12" r="3.2" />
-          </svg>
+        <a href="#" aria-label={brand} className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex items-center justify-center">
+          {logoSrc ? (
+            <img src={logoSrc} alt={brand} className="h-10 lg:h-12 w-auto object-contain filter invert contrast-200" />
+          ) : (
+            <div className="relative size-[4.5rem]">
+              <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
+                <defs>
+                  <path id={ringId} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+                </defs>
+                <text fill="currentColor" className="text-[length:var(--text-label)] uppercase tracking-[0.3em]">
+                  <textPath href={`#${ringId}`} textLength="236">
+                    {ring}
+                  </textPath>
+                </text>
+              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1} className="absolute left-1/2 top-1/2 size-[1.25rem] -translate-x-1/2 -translate-y-1/2">
+                {[0, 45, 90, 135].map((deg) => (
+                  <path key={deg} d="M12 1 V23" transform={`rotate(${deg} 12 12)`} />
+                ))}
+                <circle cx="12" cy="12" r="3.2" />
+              </svg>
+            </div>
+          )}
         </a>
 
         <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]">

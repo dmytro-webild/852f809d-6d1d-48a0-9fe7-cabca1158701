@@ -3,11 +3,14 @@ import NavbarSealCorner from "@/components/navbars/NavbarSealCorner";
 import FooterPlumPhone from "@/components/sections/footer/FooterPlumPhone";
 
 export default function Layout() {
+  const logoUrl = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825466-cbpb7k42.webp";
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="outline" data-card="frame" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarSealCorner
           brand="Hair Finale"
+          logoSrc={logoUrl}
           cta={{
             text: "Book Appointment",
             href: "#contact-plum-form"
@@ -20,7 +23,8 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterPlumPhone
           brand="Hair Finale"
-          phone="(43.2108979"
+          logoSrc={logoUrl}
+          phone="(585) 225-3440"
           email="hello@hairfinale.com"
           address={[
             "432 Ridge Road West",
