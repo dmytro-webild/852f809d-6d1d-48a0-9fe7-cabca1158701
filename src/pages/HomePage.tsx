@@ -79,39 +79,27 @@ export default function HomePage() {
           items={[
             {
               name: "geraldine fanale",
-              role: "master stylist/owner ",
-              imageSrc: "https://img.b2bpic.net/free-photo/confident-young-handsome-barber-wearing-uniform-holding-comb-spray-bottle-looking-side-isolated-green_141793-76940.jpg",
-              imageAlt: "Confident young handsome barber wearing uniform holding comb and spray bottle looking at side isolated on green "
+              role: "master stylist/owner"
             },
             {
               name: "Holly Graham",
-              role: "Senior Colorist",
-              imageSrc: "https://img.b2bpic.net/free-photo/blonde-girl-getting-her-hair-done_23-2148108814.jpg",
-              imageAlt: "Blonde girl getting her hair done"
+              role: "Senior Colorist"
             },
             {
               name: "Connor Sullivan",
-              role: "Scalp Specialist",
-              imageSrc: "https://img.b2bpic.net/free-photo/studio-portrait-blue-eyed-bearded-hipster-male-with-crossed-arms-grey-background_613910-3320.jpg",
-              imageAlt: "Studio portrait of a blue eyed, bearded hipster male with crossed arms over grey background."
+              role: "Scalp Specialist"
             },
             {
               name: "Molly Murphy",
-              role: "Senior Stylist",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-beautiful-woman-hairdresser-apron-looking-front-showing-ok-sign-smiling-standing-green-wall_141793-64876.jpg",
-              imageAlt: "Young beautiful woman hairdresser in apron looking at front showing ok sign smiling standing over green wall"
+              role: "Senior Stylist"
             },
             {
               name: "Owen Hughes",
-              role: "Master Barber",
-              imageSrc: "https://img.b2bpic.net/free-photo/confident-slavic-middle-aged-male-barber-uniform-holding-hair-clippers-points-side-isolated-pink-wall_141793-83134.jpg",
-              imageAlt: "Confident slavic middle-aged male barber in uniform holding hair clippers points at side isolated on pink wall"
+              role: "Master Barber"
             },
             {
               name: "Hannah Webb",
-              role: "Color Specialist",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-beautiful-woman-outdoor_624325-50.jpg",
-              imageAlt: "Young beautiful woman outdoor"
+              role: "Color Specialist"
             }
           ]}
         />
