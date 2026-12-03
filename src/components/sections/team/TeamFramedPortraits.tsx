@@ -47,18 +47,21 @@ const TeamFramedPortraits = ({
         <ul className="mx-auto mt-[clamp(3rem,6vw,5rem)] grid max-w-[64rem] grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3 xl:grid-cols-4">
           {items.map((item, i) => (
             <li key={i} className="flex min-w-0 flex-col gap-4">
-              <div className="border border-border p-2">
-                <EraArchWindow className="aspect-[3/4] w-full">
-                  {item.imageSrc && (
+              {item.imageSrc ? (
+                <div className="border border-border p-2">
+                  <EraArchWindow className="aspect-[3/4] w-full">
                     <Media src={item.imageSrc} alt={item.imageAlt ?? item.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                  )}
-                </EraArchWindow>
-              </div>
+                  </EraArchWindow>
+                </div>
+              ) : null}
               <motion.div
                 initial={reduce ? false : "hidden"}
                 whileInView="show"
                 viewport={{ once: true, amount: 0.5 }}
-                className="flex flex-col items-center gap-2 text-center"
+                className={cn(
+                  "flex flex-col items-center gap-2 text-center",
+                  !item.imageSrc && "border border-border p-6 bg-card/30 justify-center h-full min-h-[140px]"
+                )}
               >
                 <div className="overflow-hidden pb-[0.08em]">
                   <motion.h3
