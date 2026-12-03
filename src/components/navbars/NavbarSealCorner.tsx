@@ -75,16 +75,16 @@ const NavbarSealCorner = ({
         initial={reduce || !delay ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay }}
-        className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
+        className="pointer-events-none fixed inset-0 z-50 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
       >
-        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]">
+        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(0.75rem,2vh,1.25rem)] flex h-[3.25rem] items-center gap-2 sm:gap-3">
           {navItems.length > 0 && (
-            <div className="hidden lg:flex items-center gap-4 mr-2">
+            <div className="hidden lg:flex items-center gap-2.5 mr-1">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70 px-2 py-1"
+                  className="text-xs font-semibold uppercase tracking-wider text-white transition-opacity duration-300 hover:opacity-70 px-2 py-1"
                 >
                   {item.name}
                 </a>
@@ -92,7 +92,10 @@ const NavbarSealCorner = ({
             </div>
           )}
           {cta && (
-            <a href={cta.href} className="flex h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70">
+            <a
+              href={cta.href}
+              className="flex h-9 items-center whitespace-nowrap rounded-full border border-white bg-white/10 backdrop-blur-md px-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white hover:text-black"
+            >
               {cta.text}
             </a>
           )}
@@ -102,10 +105,10 @@ const NavbarSealCorner = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((v) => !v)}
-              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current lg:hidden"
+              className="flex size-9 flex-col items-center justify-center gap-[0.25rem] rounded-full border border-white bg-white/10 backdrop-blur-md text-white lg:hidden"
             >
-              <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
-              <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
+              <div aria-hidden="true" className="h-px w-3.5 bg-current" />
+              <div aria-hidden="true" className="h-px w-3.5 bg-current" />
             </button>
           )}
         </div>
