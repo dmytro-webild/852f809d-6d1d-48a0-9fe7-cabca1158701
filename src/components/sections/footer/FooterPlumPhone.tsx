@@ -24,7 +24,7 @@ type FooterPlumPhoneProps = {
 const defaultColumns: FooterColumn[] = [
   { title: "Stay", links: [{ text: "Rooms", href: "#rooms" }, { text: "Spa", href: "#spa" }, { text: "Restaurant", href: "#restaurant" }] },
   { title: "Visit", links: [{ text: "Getting here", href: "#contact" }, { text: "Gift cards", href: "#contact" }] },
-  { title: "Follow", links: [{ text: "Instagram", href: "#" }, { text: "Newsletter", href: "#" }] },
+  { title: "Follow", links: [{ text: "Facebook", href: "#" }, { text: "Newsletter", href: "#" }] },
 ];
 
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
