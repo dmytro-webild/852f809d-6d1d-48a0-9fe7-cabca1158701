@@ -23,7 +23,7 @@ const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; 
   const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
 
   return (
-    <figure ref={ref} className="mx-auto flex min-h-svh w-[var(--container)] flex-col items-center justify-center py-[var(--section-space)] text-center">
+    <figure ref={ref} className="mx-auto flex min-h-[70vh] w-[var(--container)] flex-col items-center justify-center py-[var(--section-space)] text-center">
       {logoSrc && (
         <div className="mb-6 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
           <img src={logoSrc} alt="Hair Finale" className="h-14 sm:h-16 lg:h-20 w-auto max-w-full max-h-24 object-contain filter drop-shadow" />
@@ -62,7 +62,7 @@ const TestimonialPhotoQuote = ({
   usePreloadImages(sectionRef, "200%");
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel} className="relative -mb-[100svh] text-white">
+    <section ref={sectionRef} aria-label={ariaLabel} className="relative -mb-[70vh] text-white">
       <div className="sticky top-0 h-svh overflow-hidden bg-deep">
         {imageSrc && (
           <>
@@ -77,7 +77,7 @@ const TestimonialPhotoQuote = ({
           <Quote key={i} item={item} reduce={reduce} logoSrc={logoSrc} />
         ))}
       </div>
-      <div aria-hidden="true" className="h-svh" />
+      <div aria-hidden="true" className="h-[40vh]" />
     </section>
   );
 };
