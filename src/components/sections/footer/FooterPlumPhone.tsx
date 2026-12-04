@@ -100,7 +100,13 @@ const FooterPlumPhone = ({
                 <nav key={index} aria-label={column.title} className="flex min-w-0 flex-col gap-3">
                   <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{column.title}</p>
                   {column.links.map((link, linkIndex) => (
-                    <a key={linkIndex} href={link.href} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] [overflow-wrap:anywhere]">
+                    <a
+                      key={linkIndex}
+                      href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] [overflow-wrap:anywhere]"
+                    >
                       {link.text}
                     </a>
                   ))}
