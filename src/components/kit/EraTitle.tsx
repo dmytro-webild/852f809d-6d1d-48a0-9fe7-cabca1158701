@@ -40,8 +40,8 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
     show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: delay + i * 0.08 } },
   });
   const scriptVariants: Variants = {
-    hidden: { clipPath: "inset(-50% 100% -50% -30%)" },
-    show: { clipPath: "inset(-50% -30% -50% -30%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: delay + 0.35 + lineCount * 0.08 } },
+    hidden: { clipPath: "inset(-20% 100% -20% 0%)" },
+    show: { clipPath: "inset(-20% 0% -20% 0%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: delay + 0.35 + lineCount * 0.08 } },
   };
 
   return (
@@ -51,7 +51,7 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
           <Tag aria-label={text} className={cn("text-[length:var(--text-h1)] [overflow-wrap:anywhere]", className)}>
             <div ref={wordsRef} aria-hidden="true">
               {words.flatMap((word, i) => [
-                <div key={i} data-word className="inline-block overflow-hidden pb-[0.25em] pt-[0.1em] -mb-[0.25em] -mt-[0.1em] align-top">
+                <div key={i} data-word className="inline-block overflow-hidden pb-[0.06em] align-top">
                   <motion.div className="block" variants={lineVariants(lineOf[i] ?? 0)}>
                     {word}
                   </motion.div>
@@ -65,7 +65,7 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
           <motion.p
             aria-hidden={words.length ? true : undefined}
             className={cn(
-              "pointer-events-none font-[family-name:var(--font-script)] text-[length:calc(var(--text-h1)*0.62)] leading-none tracking-normal normal-case px-2 py-1",
+              "pointer-events-none font-[family-name:var(--font-script)] text-[length:calc(var(--text-h1)*0.62)] leading-none tracking-normal normal-case",
               words.length ? "ml-auto mt-[0.1em] w-max -rotate-6" : "relative",
               scriptClassName,
             )}

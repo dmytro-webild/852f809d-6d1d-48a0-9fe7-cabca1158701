@@ -70,7 +70,7 @@ const FaqPlusAccordion = ({
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left uppercase [overflow-wrap:anywhere] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                   >
-                    <div className="overflow-hidden pb-[0.2em] pt-[0.08em] -mb-[0.2em] -mt-[0.08em]">
+                    <div className="overflow-hidden pb-[0.08em]">
                       <motion.div variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: Math.min(i, 6) * 0.06 } } }}>
                         {item.title}
                       </motion.div>
@@ -95,8 +95,8 @@ const FaqPlusAccordion = ({
                       className="overflow-hidden"
                     >
                       <motion.p
-                        initial={reduce ? false : { clipPath: "inset(-20% 100% -20% -10%)" }}
-                        animate={{ clipPath: "inset(-20% -10% -20% -10%)" }}
+                        initial={reduce ? false : { clipPath: "inset(-10% 100% -10% 0%)" }}
+                        animate={{ clipPath: "inset(-10% 0% -10% 0%)" }}
                         transition={{ duration: 1.2, ease: EASE_IN_OUT, delay: 0.15 }}
                         className="max-w-[40rem] pb-6 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
                       >
