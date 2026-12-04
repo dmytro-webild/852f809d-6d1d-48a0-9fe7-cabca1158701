@@ -56,9 +56,9 @@ const HeroArchPoster = ({
   });
   const track = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
-  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 2.2))));
+  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 1.5))));
   const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
-  const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
+  const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-60vh"]);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 180, damping: 18 });
@@ -110,7 +110,7 @@ const HeroArchPoster = ({
     ));
 
   return (
-    <section ref={track} aria-label="Hero" className="relative z-0 h-[220vh] bg-deep text-deep-foreground">
+    <section ref={track} aria-label="Hero" className="relative z-0 h-[150vh] bg-deep text-deep-foreground">
       <div className="sticky top-0 h-svh overflow-hidden">
         {!done && (
           <motion.div
@@ -256,7 +256,7 @@ const HeroArchPoster = ({
 
           <motion.div
             style={reduce ? undefined : { y: titleY }}
-            className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[7.5rem] lg:pt-[clamp(4.5rem,9vh,7rem)]"
+            className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[5.5rem] lg:pt-[clamp(3.5rem,7vh,5.5rem)]"
           >
             <div className="grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]">
               <div className="order-2 justify-self-start overflow-hidden lg:order-1 lg:justify-self-end lg:pb-[1.5em]">
