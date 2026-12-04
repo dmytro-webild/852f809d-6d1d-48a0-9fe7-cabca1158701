@@ -3,7 +3,7 @@ import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 import Media from "@/components/kit/Media";
 
 export default function FaqPage() {
-  const contactFaqPhoto = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796340477734-zjgjomjd.png";
+  const contactFaqPhoto = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
 
   return (
     <div className="pt-24 pb-16">
