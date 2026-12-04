@@ -71,7 +71,7 @@ const FaqPlusAccordion = ({
                     className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left uppercase [overflow-wrap:anywhere] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                   >
                     <div className="overflow-hidden pb-[0.08em]">
-                      <motion.div variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: Math.min(i, 6) * 0.06 } } }}>
+                      <motion.div className="leading-[1.25]" variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: Math.min(i, 6) * 0.06 } } }}>
                         {item.title}
                       </motion.div>
                     </div>

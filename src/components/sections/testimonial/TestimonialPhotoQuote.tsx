@@ -20,10 +20,10 @@ const DEFAULT_ITEMS: Testimonial[] = [
 const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; logoSrc?: string }) => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
 
   return (
-    <figure ref={ref} className="mx-auto flex min-h-svh w-[var(--container)] flex-col items-center justify-center py-[var(--section-space)] text-center">
+    <figure ref={ref} className="mx-auto flex min-h-[50vh] w-[var(--container)] flex-col items-center justify-center py-12 text-center">
       {logoSrc && (
         <div className="mb-6 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
           <img src={logoSrc} alt="Hair Finale" className="h-14 sm:h-16 lg:h-20 w-auto max-w-full max-h-24 object-contain filter drop-shadow" />
@@ -36,11 +36,11 @@ const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; 
           </svg>
         )}
         <blockquote className="max-w-[48rem]">
-          <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] uppercase leading-[1] tracking-[var(--heading-tracking)] text-balance [overflow-wrap:anywhere]">
+          <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] uppercase leading-[1.25] tracking-[var(--heading-tracking)] text-balance [overflow-wrap:anywhere]">
             {item.quote}
           </p>
         </blockquote>
-        <figcaption className="mt-10 flex flex-col items-center gap-2">
+        <figcaption className="mt-8 flex flex-col items-center gap-2">
           <div aria-hidden="true" className="mb-2 h-px w-10 bg-current opacity-60" />
           <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">{item.name}</p>
           {item.role && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-75">{item.role}</p>}
@@ -62,22 +62,19 @@ const TestimonialPhotoQuote = ({
   usePreloadImages(sectionRef, "200%");
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel} className="relative -mb-[100svh] text-white">
-      <div className="sticky top-0 h-svh overflow-hidden bg-deep">
-        {imageSrc && (
-          <>
-            <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-center" />
-            <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
-          </>
-        )}
-      </div>
-      <div className="relative -mt-[100svh]">
+    <section ref={sectionRef} aria-label={ariaLabel} className="relative bg-deep text-white py-12 lg:py-20 touch-pan-y overflow-hidden">
+      {imageSrc && (
+        <>
+          <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-center opacity-40" />
+          <div aria-hidden="true" className="absolute inset-0 bg-black/50" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
+        </>
+      )}
+      <div className="relative z-10 flex flex-col gap-12">
         {items.map((item, i) => (
           <Quote key={i} item={item} reduce={reduce} logoSrc={logoSrc} />
         ))}
       </div>
-      <div aria-hidden="true" className="h-svh" />
     </section>
   );
 };

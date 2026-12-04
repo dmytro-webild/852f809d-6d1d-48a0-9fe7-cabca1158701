@@ -31,14 +31,6 @@ const archAt = (W: number, top: number, width: number) => {
   return `inset(${top}px ${side}px 0px ${side}px round ${r}px ${r}px 0px 0px)`;
 };
 
-const FlowerMark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
-    {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((deg) => (
-      <line key={deg} x1="20" y1="4" x2="20" y2="36" stroke="currentColor" strokeWidth="1" transform={`rotate(${deg} 20 20)`} />
-    ))}
-  </svg>
-);
-
 const HeroArchPoster = ({
   title = "Villa Solenne",
   script = "Sitges",
@@ -64,7 +56,7 @@ const HeroArchPoster = ({
   });
   const track = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
-  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 2.2))));
+  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 1.3))));
   const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
   const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
   const mx = useMotionValue(0);
@@ -118,7 +110,7 @@ const HeroArchPoster = ({
     ));
 
   return (
-    <section ref={track} aria-label="Hero" className="relative z-0 h-[220vh] bg-deep text-deep-foreground">
+    <section ref={track} aria-label="Hero" className="relative z-0 h-[140vh] bg-deep text-deep-foreground touch-pan-y">
       <div className="sticky top-0 h-svh overflow-hidden">
         {!done && (
           <motion.div
@@ -142,14 +134,6 @@ const HeroArchPoster = ({
             >
               {script}
             </motion.p>
-            <motion.div
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
-              className="absolute left-1/2 top-[2rem] -ml-[0.875rem] size-[1.75rem] lg:top-[2.5rem]"
-            >
-              <FlowerMark className="size-full" />
-            </motion.div>
             <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center">
               {labelLeft && (
                 <div className="absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
@@ -167,7 +151,7 @@ const HeroArchPoster = ({
                     className="h-24 sm:h-32 lg:h-44 w-auto max-w-[85vw] object-contain filter drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] brightness-110 contrast-120 saturate-110"
                   />
                 ) : (
-                  <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
+                  <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[1.1] tracking-[-0.01em]">
                     {words.flatMap((word, wi) => [
                       <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
                         {letters(word, 0.2 + wi * 0.12, 0.025)}

@@ -84,7 +84,7 @@ const ServicesNightList = ({
         )}
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.45),rgb(0_0_0/0.25)_45%,rgb(0_0_0/0.65))]" />
 
-        <ul className={`absolute left-[var(--gutter)] ${items.length > 5 ? "top-[clamp(4.5rem,10svh,6.5rem)] gap-[clamp(0.2rem,0.4vw,0.4rem)] max-h-[60svh] overflow-y-auto pr-3" : "top-[clamp(6.5rem,16svh,9rem)] gap-[clamp(0.5rem,1vw,0.875rem)]"} flex flex-col lg:left-auto lg:right-[10vw]`}>
+        <ul className={`absolute left-[var(--gutter)] right-[var(--gutter)] ${items.length > 5 ? "top-[clamp(3.5rem,8svh,5.5rem)] gap-[clamp(0.25rem,0.5vw,0.5rem)] max-h-[55svh] overflow-y-auto touch-pan-y pr-2 lg:max-h-none lg:overflow-visible" : "top-[clamp(6.5rem,16svh,9rem)] gap-[clamp(0.5rem,1vw,0.875rem)]"} flex flex-col lg:left-auto lg:right-[10vw] lg:w-auto`}>
           {items.map((item, i) => (
             <li key={i} className="overflow-hidden">
               <motion.h3
@@ -96,7 +96,7 @@ const ServicesNightList = ({
                   type="button"
                   aria-pressed={i === active}
                   onClick={() => select(i)}
-                  className={`relative block cursor-pointer whitespace-nowrap ${items.length > 5 ? "pb-[0.3rem] text-[length:clamp(0.95rem,0.75rem+0.55vw,1.35rem)]" : "pb-[0.6rem] text-[length:clamp(1.75rem,1rem+1.6vw,2.5rem)]"} text-left uppercase leading-[1.1] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100 text-white font-bold" : "opacity-75 text-white hover:opacity-100"}`}
+                  className={`relative block cursor-pointer whitespace-normal break-words ${items.length > 5 ? "pb-[0.3rem] text-[length:clamp(0.9rem,0.7rem+0.5vw,1.25rem)]" : "pb-[0.6rem] text-[length:clamp(1.5rem,1rem+1.4vw,2.25rem)]"} text-left uppercase leading-[1.25] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none ${i === active ? "opacity-100 text-white font-bold" : "opacity-75 text-white hover:opacity-100"}`}
                 >
                   {item.title}
                   {i === active && (
@@ -119,7 +119,7 @@ const ServicesNightList = ({
                     </motion.p>
                   </div>
                   {words.length > 0 && (
-                    <div className="font-[family-name:var(--font-heading)] text-[length:clamp(1.5rem,1rem+1.3vw,2.25rem)] uppercase leading-[1.05] [text-indent:3em]">
+                    <div className="font-[family-name:var(--font-heading)] text-[length:clamp(1.25rem,0.9rem+1.1vw,2rem)] uppercase leading-[1.25] lg:[text-indent:1.5em]">
                       <p className="sr-only">{current.description}</p>
                       {words.map((word, i) => (
                         <Fragment key={i}>
