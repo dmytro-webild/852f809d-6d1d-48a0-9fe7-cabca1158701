@@ -72,7 +72,7 @@ const ServicesNightList = ({
 
   return (
     <section aria-label={ariaLabel ?? "Amenities"} className="relative bg-deep text-white">
-      <div ref={stageRef} className="relative h-[85vh] min-h-[34rem] overflow-hidden">
+      <div ref={stageRef} className="relative h-svh min-h-[40rem] overflow-hidden">
         {bgPhoto && (
           <MotionMedia
             src={bgPhoto}
