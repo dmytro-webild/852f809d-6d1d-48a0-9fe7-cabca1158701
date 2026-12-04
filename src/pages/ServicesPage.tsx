@@ -4,12 +4,18 @@ export default function ServicesPage() {
   const salonInsideImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396660-lghouffi.jpg";
 
   return (
-    <div className="min-h-screen bg-deep text-white pt-24 pb-16 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-6xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+    <div className="min-h-screen bg-deep pt-20 flex flex-col justify-center items-center">
+      <div
+        id="salon-interior"
+        data-webild-section="SalonInterior"
+        data-webild-section-id="SalonInterior-1"
+        data-section="salon-interior"
+        className="w-full h-[calc(100vh-5rem)] min-h-[500px] relative overflow-hidden"
+      >
         <Media
           src={salonInsideImg}
           alt="Inside of Hair Finale salon"
-          className="w-full h-auto max-h-[85vh] object-cover"
+          className="w-full h-full object-cover object-center"
         />
       </div>
     </div>
