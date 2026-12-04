@@ -72,7 +72,7 @@ export default function TestimonialsPage() {
           imageAlt="Hair Finale interior styling station"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
-            { label: "Hours", value: "Tuesday - Saturday" },
+            { label: "Hours", value: "Tuesday 9 am - 7 pm, Wednesday 9 am - 4 pm, Thursday 9 am - 7 pm, Friday 9 am - 4 pm" },
             { label: "Location", value: "432 Ridge Road West, Rochester, NY" },
             { label: "Established", value: "1969" }
           ]}
