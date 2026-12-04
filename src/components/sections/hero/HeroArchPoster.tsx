@@ -1,5 +1,5 @@
-import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "motion/react";
+import { useRef, useState, type MouseEvent } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { MotionMedia } from "@/components/kit/Media";
 
 type HeroArchPosterProps = {
@@ -19,25 +19,7 @@ type HeroArchPosterProps = {
 
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
-const EASE_DIVE: [number, number, number, number] = [0.6, 0, 0, 1];
-const RISE_AT = 2.0;
-const DIVE_AT = 4.5;
-const INTRO_END = 6.0;
 const OPEN = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
-
-const archAt = (W: number, top: number, width: number) => {
-  const side = (W - width) / 2;
-  const r = width / 2;
-  return `inset(${top}px ${side}px 0px ${side}px round ${r}px ${r}px 0px 0px)`;
-};
-
-const FlowerMark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
-    {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((deg) => (
-      <line key={deg} x1="20" y1="4" x2="20" y2="36" stroke="currentColor" strokeWidth="1" transform={`rotate(${deg} 20 20)`} />
-    ))}
-  </svg>
-);
 
 const HeroArchPoster = ({
   title = "Villa Solenne",
@@ -50,12 +32,8 @@ const HeroArchPoster = ({
   logoSrc,
   subtitle,
   cta = { text: "Book a stay", href: "#contact" },
-  intro = true,
-  introDelay = 0,
 }: HeroArchPosterProps) => {
   const reduce = useReducedMotion();
-  const opening = intro && !reduce;
-  const [done, setDone] = useState(!opening);
   const [geo] = useState(() => {
     const W = typeof window === "undefined" ? 1440 : window.innerWidth;
     const H = typeof window === "undefined" ? 900 : window.innerHeight;
@@ -71,27 +49,10 @@ const HeroArchPoster = ({
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 180, damping: 18 });
   const sy = useSpring(my, { stiffness: 180, damping: 18 });
-  const words = title.split(/\s+/).filter(Boolean);
-  const longest = Math.max(1, ...words.map((w) => w.length));
-  const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
-  const start = opening ? introDelay + DIVE_AT + 0.1 : introDelay;
-  const scriptDelay = opening ? introDelay + DIVE_AT + 0.5 : introDelay + words.join("").length * 0.03 + 0.4;
-  const restDelay = opening ? introDelay + DIVE_AT + 0.8 : scriptDelay + 0.2;
+  const start = 0;
+  const scriptDelay = 0.1;
+  const restDelay = 0.2;
   const ticker = marquee.length ? marquee : [""];
-
-  const { W, H } = geo;
-  const top0 = H * 1.04;
-  const top1 = H * 0.2;
-  const topEnd = -H * 0.45;
-  const wEnd = W * 1.6;
-  const keys = (pad: number) => [
-    archAt(W, top0 - pad, geo.start + pad * 2),
-    archAt(W, top0 - pad, geo.start + pad * 2),
-    archAt(W, top1 - pad, geo.risen + pad * 2),
-    archAt(W, topEnd - pad, wEnd + pad * 2),
-  ];
-  const times = [0, RISE_AT / INTRO_END, DIVE_AT / INTRO_END, 1];
-  const archTransition: Transition = { duration: INTRO_END, delay: introDelay, times, ease: ["linear", EASE_RISE, EASE_DIVE] };
 
   const pull = (e: MouseEvent<HTMLAnchorElement>) => {
     if (reduce) return;
@@ -104,155 +65,17 @@ const HeroArchPoster = ({
     my.set(0);
   };
 
-  const letters = (text: string, from: number, step: number) =>
-    Array.from(text).map((ch, i) => (
-      <motion.div
-        key={i}
-        className="inline-block whitespace-pre"
-        initial={{ y: "105%" }}
-        animate={{ y: "0%" }}
-        transition={{ duration: 0.6, ease: EASE_OUT, delay: introDelay + from + i * step }}
-      >
-        {ch}
-      </motion.div>
-    ));
-
   return (
     <section ref={track} aria-label="Hero" className="relative z-0 h-[220vh] bg-deep text-deep-foreground">
       <div className="sticky top-0 h-svh overflow-hidden">
-        {!done && (
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 0 }}
-            transition={{ duration: 0.5, delay: introDelay + DIVE_AT + 0.1 }}
-            className="pointer-events-none absolute inset-0"
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: introDelay + 0.1 }}
-              className="absolute inset-[0.75rem] rounded-[1.25rem] border border-deep-foreground/10 lg:inset-[1rem]"
-            />
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.05 }}
-              transition={{ duration: 1, delay: introDelay + 0.5 }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 whitespace-nowrap font-[family-name:var(--font-script)] text-[38vw] leading-none normal-case"
-            >
-              {script}
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
-              className="absolute left-1/2 top-[2rem] -ml-[0.875rem] size-[1.75rem] lg:top-[2.5rem]"
-            >
-              <FlowerMark className="size-full" />
-            </motion.div>
-            <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center">
-              {labelLeft && (
-                <div className="absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
-                  {letters(labelLeft, 0.35, 0.04)}
-                </div>
-              )}
-              <div className="relative flex flex-col items-center justify-center">
-                {logoSrc ? (
-                  <motion.img
-                    src={logoSrc}
-                    alt={title}
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
-                    className="h-24 sm:h-32 lg:h-44 w-auto max-w-[85vw] object-contain filter drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] brightness-110 contrast-120 saturate-110"
-                  />
-                ) : (
-                  <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[0.86] tracking-[-0.02em]">
-                    {words.flatMap((word, wi) => [
-                      <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
-                        {letters(word, 0.2 + wi * 0.12, 0.025)}
-                      </div>,
-                      wi < words.length - 1 ? " " : null,
-                    ])}
-                  </div>
-                )}
-                {script && (
-                  <motion.p
-                    initial={{ clipPath: "inset(-30% 100% -30% 0%)" }}
-                    animate={{ clipPath: "inset(-30% 0% -30% 0%)" }}
-                    transition={{ duration: 0.8, ease: EASE_RISE, delay: introDelay + 0.55 }}
-                    className="mt-[0.1em] self-end -rotate-6 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-none normal-case"
-                  >
-                    {script}
-                  </motion.p>
-                )}
-                {subtitle && (
-                  <motion.p
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.65 }}
-                    className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-accent text-center drop-shadow"
-                  >
-                    {subtitle}
-                  </motion.p>
-                )}
-                <div className="absolute top-[calc(100%+clamp(4rem,12vh,7rem))] h-[3.75rem] w-px bg-deep-foreground/15">
-                  <motion.div
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ duration: 0.9, ease: EASE_RISE, delay: introDelay + 0.3 }}
-                    className="h-full w-full origin-top bg-deep-foreground/70"
-                  />
-                </div>
-              </div>
-              {labelRight && (
-                <div className="absolute left-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden whitespace-nowrap text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
-                  {letters(labelRight, 0.35, 0.04)}
-                </div>
-              )}
-            </div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: introDelay + 0.6 }}
-              className="absolute inset-x-0 bottom-[2rem] flex flex-col items-center gap-1 text-center text-[0.5625rem] font-semibold uppercase tracking-[0.18em] lg:bottom-[2.5rem]"
-            >
-              {!logoSrc && <p>{title}</p>}
-              <p className="opacity-70">{[labelLeft, labelRight].filter(Boolean).join(" ")}</p>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {!done && (
-          <>
-            <motion.div
-              aria-hidden="true"
-              initial={{ clipPath: keys(geo.gap)[0] }}
-              animate={{ clipPath: keys(geo.gap) }}
-              transition={archTransition}
-              className="pointer-events-none absolute inset-0 bg-deep-foreground/20"
-            />
-            <motion.div
-              aria-hidden="true"
-              initial={{ clipPath: keys(geo.gap - 1)[0] }}
-              animate={{ clipPath: keys(geo.gap - 1) }}
-              transition={archTransition}
-              className="pointer-events-none absolute inset-0 bg-deep"
-            />
-          </>
-        )}
-
         <motion.div
-          initial={opening ? { clipPath: keys(0)[0] } : false}
-          animate={done ? { clipPath: OPEN } : { clipPath: keys(0) }}
-          transition={done ? { duration: 0 } : archTransition}
-          onAnimationComplete={() => setDone(true)}
+          initial={false}
+          animate={{ clipPath: OPEN }}
           className="absolute inset-0 text-white"
         >
           <motion.div
-            initial={opening ? { scale: 0.8, y: "-20vh" } : false}
-            animate={{ scale: [0.8, 0.8, 1], y: ["-20vh", "-20vh", "0vh"] }}
-            transition={opening ? { duration: INTRO_END, delay: introDelay, times: [0, DIVE_AT / INTRO_END, 1], ease: ["linear", EASE_DIVE] } : { duration: 0 }}
+            initial={false}
+            animate={{ scale: 1, y: "0vh" }}
             className="absolute inset-0 origin-bottom"
           >
             <MotionMedia
@@ -310,6 +133,16 @@ const HeroArchPoster = ({
                     className="pointer-events-none mt-3 self-center whitespace-nowrap font-[family-name:var(--font-script)] text-[length:8vw] sm:text-[length:4.5vw] leading-none normal-case -rotate-3 lg:text-[length:2.5rem] text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
                   >
                     {script}
+                  </motion.p>
+                )}
+                {subtitle && (
+                  <motion.p
+                    initial={reduce ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: EASE_OUT, delay: start + 0.3 }}
+                    className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-white/90 text-center drop-shadow"
+                  >
+                    {subtitle}
                   </motion.p>
                 )}
               </div>
