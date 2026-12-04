@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, type Transition } from "motion/react";
 import { MotionMedia } from "@/components/kit/Media";
 
 type HeroArchPosterProps = {
@@ -55,10 +55,6 @@ const HeroArchPoster = ({
     return { W, H, start: W * (wide ? 0.26 : 0.5), risen: W * (wide ? 0.34 : 0.64), gap: W * (wide ? 0.02 : 0.035) };
   });
   const track = useRef<HTMLElement>(null);
-  const { scrollY } = useScroll();
-  const scrollYProgress = useTransform(scrollY, (v) => Math.min(1, Math.max(0, v / (geo.H * 2.2))));
-  const imageY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-8%"]);
-  const titleY = useTransform(scrollYProgress, [0, 0.4], ["0vh", "-80vh"]);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 180, damping: 18 });
@@ -110,8 +106,8 @@ const HeroArchPoster = ({
     ));
 
   return (
-    <section ref={track} aria-label="Hero" className="relative z-0 h-[220vh] bg-deep text-deep-foreground">
-      <div className="sticky top-0 h-svh overflow-hidden">
+    <section ref={track} aria-label="Hero" className="relative z-0 min-h-svh bg-deep text-deep-foreground overflow-hidden">
+      <div className="relative min-h-svh w-full overflow-hidden flex flex-col justify-center">
         {!done && (
           <motion.div
             aria-hidden="true"
@@ -245,18 +241,15 @@ const HeroArchPoster = ({
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              style={reduce ? undefined : { y: imageY }}
-              className="absolute inset-x-0 top-0 h-[110%] w-full origin-[50%_75%] object-cover object-center"
+              className="absolute inset-x-0 top-0 h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-x-0 top-0 h-[110%] bg-black/25" />
+            <div className="absolute inset-x-0 top-0 h-full bg-black/25" />
             <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-black/25 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-black/25 to-transparent" />
-            <div className="absolute inset-x-0 top-full h-[10%] bg-black/25" />
           </motion.div>
 
           <motion.div
-            style={reduce ? undefined : { y: titleY }}
-            className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[7.5rem] lg:pt-[clamp(4.5rem,9vh,7rem)]"
+            className="relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[7.5rem] pb-[8rem] lg:pt-[clamp(4.5rem,9vh,7rem)]"
           >
             <div className="grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]">
               <div className="order-2 justify-self-start overflow-hidden lg:order-1 lg:justify-self-end lg:pb-[1.5em]">
