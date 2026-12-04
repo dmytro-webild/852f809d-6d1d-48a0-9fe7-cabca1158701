@@ -9,7 +9,6 @@ import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 export default function HomePage() {
   const portraitImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796341798242-19m4jl0b.jpg";
   const storefrontImg = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
-  const interiorImg1 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
   const interiorImg2 = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796336396662-i5rmiaxp.jpg";
   const logoUrl = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796337525376-wtrb1kd0.png";
   const contactFaqPhoto = "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796334825464-zqpga0pr.webp";
@@ -39,72 +38,10 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="ServicesNightList" data-webild-section-id="ServicesNightList-1" data-section="services" data-scene>
+      <div id="services" data-webild-section="ServicesNightList" data-webild-section-id="ServicesNightList-1" data-section="services">
         <ServicesNightList
-          items={[
-            {
-              title: "Shampoo & Set — $30",
-              description: "$30 — Classic shampoo, conditioning treatment, and set for soft, elegant volume.",
-              imageSrc: interiorImg1,
-              imageAlt: "Shampoo & Set at Hair Finale"
-            },
-            {
-              title: "Blow & Style — $30",
-              description: "$30 — Professional blow dry and tailored finishing style for any occasion.",
-              imageSrc: interiorImg2,
-              imageAlt: "Blow & Style at Hair Finale"
-            },
-            {
-              title: "Haircut — $35+",
-              description: "$35+ (pending length) — Precision hair cut customized to your hair length and texture.",
-              imageSrc: interiorImg1,
-              imageAlt: "Haircut at Hair Finale"
-            },
-            {
-              title: "Haircut & Style — $45+",
-              description: "$45+ — Custom haircut paired with full blowout and signature style.",
-              imageSrc: interiorImg2,
-              imageAlt: "Haircut & Style at Hair Finale"
-            },
-            {
-              title: "Men's Haircut — $20",
-              description: "$20 — Sharp, classic or contemporary men's haircut and styling.",
-              imageSrc: interiorImg1,
-              imageAlt: "Men's Haircut at Hair Finale"
-            },
-            {
-              title: "Perm & Style — $90",
-              description: "$90 — Custom permanent wave texture treatment and complete styling.",
-              imageSrc: interiorImg2,
-              imageAlt: "Perm & Style at Hair Finale"
-            },
-            {
-              title: "Hi-Lites - Full Head — $85+",
-              description: "$85+ — Full head dimensional highlights with custom tone balancing.",
-              imageSrc: interiorImg1,
-              imageAlt: "Full Head Hi-Lites at Hair Finale"
-            },
-            {
-              title: "Hi-Lites - Partial Head — $95+",
-              description: "$95+ — Goldwell Topchic partial head highlights for vibrant, targeted dimension.",
-              imageSrc: interiorImg2,
-              imageAlt: "Goldwell Topchic Partial Head Hi-Lites at Hair Finale"
-            },
-            {
-              title: "Color Retouch w/ Style — $70+",
-              description: "$70+ — Color Retouch & Color Balancing with Style.",
-              imageSrc: interiorImg1,
-              imageAlt: "Color Retouch & Color Balancing with Style at Hair Finale"
-            },
-            {
-              title: "Color Retouch w/ Cut & Style — $90+",
-              description: "$90+ (per section) — Color Retouch & Color Balancing with Haircut & Style.",
-              imageSrc: interiorImg2,
-              imageAlt: "Color Retouch & Color Balancing with Haircut & Style at Hair Finale"
-            }
-          ]}
           cta={{
-            text: "Contact salon",
+            text: "Book Appointment",
             href: "#contact-plum-form"
           }}
         />
