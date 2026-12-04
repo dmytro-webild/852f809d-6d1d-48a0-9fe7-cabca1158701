@@ -1,5 +1,6 @@
 import Media from "@/components/kit/Media";
 import { Scissors, Palette, Sparkles, Phone } from "lucide-react";
+import ContactPlumForm from "@/components/sections/contact/ContactPlumForm";
 
 interface ServiceItem {
   name: string;
@@ -156,7 +157,7 @@ export default function ServicesPage() {
                 <span className="text-lg font-serif font-bold text-white">(585) 225-3440</span>
               </div>
               <a
-                href="/contact"
+                href="#services-contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-medium hover:bg-primary/90 transition-colors shadow-lg"
               >
                 <Phone className="w-4 h-4" />
@@ -213,6 +214,46 @@ export default function ServicesPage() {
               </div>
             );
           })}
+        </div>
+
+        {/* Contact Section */}
+        <div
+          id="services-contact"
+          data-webild-section="ContactPlumForm"
+          data-webild-section-id="ContactPlumForm-1"
+          data-section="contact-plum-form"
+          className="rounded-3xl border border-white/10 overflow-hidden shadow-2xl pt-2"
+        >
+          <ContactPlumForm
+            title="Book Your Appointment"
+            script="Direct Consultation"
+            imageSrc={salonInsideImg}
+            imageAlt="Hair Finale salon interior"
+            details={[
+              { label: "Phone", value: "(585) 225-3440" },
+              { label: "Hours", value: "Tuesday 9 am - 7 pm, Wednesday 9 am - 4 pm, Thursday 9 am - 7 pm, Friday 9 am - 4 pm" },
+              { label: "Location", value: "432 Ridge Road West, Rochester, NY 14615" },
+              { label: "Established", value: "1969" }
+            ]}
+            options={[
+              "Haircut & Styling",
+              "Color Retouch & Balancing",
+              "Full or Partial Highlights",
+              "Perm & Texture Treatment",
+              "General Consultation"
+            ]}
+            submitText="Send Request"
+            labels={{
+              name: "Name",
+              email: "Email",
+              enquiry: "Service Requested",
+              message: "Message or Preferred Date/Time",
+              sending: "Sending...",
+              sent: "Sent!",
+              error: "Failed to send, try again.",
+              thanks: "Thank you, we will reach out soon to confirm your appointment."
+            }}
+          />
         </div>
       </div>
     </div>
