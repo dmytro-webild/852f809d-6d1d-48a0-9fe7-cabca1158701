@@ -57,7 +57,7 @@ const ContactPlumForm = ({
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-secondary py-[var(--section-space)] text-secondary-foreground", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(3rem,6vw,6rem)] lg:grid-cols-2 lg:items-stretch">
         <div className="flex flex-col gap-[clamp(2.5rem,5vw,4rem)]">
-          <EraTitle text={title} script={script} align="left" />
+          <EraTitle text={title} script={script} align="left" className="max-w-[3.95em]" />
           <motion.form ref={formRef} {...fade(0.2)} onSubmit={form.onSubmit} className="flex flex-col gap-8">
             {form.honeypot}
             <div className="grid grid-cols-1 gap-8 xl:grid-cols-2">
