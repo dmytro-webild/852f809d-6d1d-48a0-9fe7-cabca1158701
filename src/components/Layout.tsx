@@ -81,7 +81,7 @@ export default function Layout() {
                 },
                 {
                   text: "Facebook",
-                  href: "#"
+                  href: "https://www.facebook.com/HairFinale/"
                 }
               ]
             }
