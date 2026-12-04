@@ -20,9 +20,9 @@ type HeroArchPosterProps = {
 const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 const EASE_RISE: [number, number, number, number] = [0.75, 0, 0.25, 1];
 const EASE_DIVE: [number, number, number, number] = [0.6, 0, 0, 1];
-const RISE_AT = 2.0;
-const DIVE_AT = 4.5;
-const INTRO_END = 6.0;
+const RISE_AT = 1.0;
+const DIVE_AT = 2.2;
+const INTRO_END = 3.0;
 const OPEN = "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
 
 const archAt = (W: number, top: number, width: number) => {
@@ -67,8 +67,8 @@ const HeroArchPoster = ({
   const longest = Math.max(1, ...words.map((w) => w.length));
   const fit = { "--fit": `${150 / longest}vw`, "--fit-lg": `${110 / longest}vw` } as CSSProperties;
   const start = opening ? introDelay + DIVE_AT + 0.1 : introDelay;
-  const scriptDelay = opening ? introDelay + DIVE_AT + 0.5 : introDelay + words.join("").length * 0.03 + 0.4;
-  const restDelay = opening ? introDelay + DIVE_AT + 0.8 : scriptDelay + 0.2;
+  const scriptDelay = opening ? introDelay + DIVE_AT + 0.3 : introDelay + words.join("").length * 0.03 + 0.4;
+  const restDelay = opening ? introDelay + DIVE_AT + 0.5 : scriptDelay + 0.2;
   const ticker = marquee.length ? marquee : [""];
 
   const { W, H } = geo;
@@ -117,19 +117,19 @@ const HeroArchPoster = ({
             aria-hidden="true"
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
-            transition={{ duration: 0.5, delay: introDelay + DIVE_AT + 0.1 }}
+            transition={{ duration: 0.4, delay: introDelay + DIVE_AT + 0.05 }}
             className="pointer-events-none absolute inset-0"
           >
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: introDelay + 0.1 }}
+              transition={{ duration: 0.5, delay: introDelay + 0.1 }}
               className="absolute inset-[0.75rem] rounded-[1.25rem] border border-deep-foreground/10 lg:inset-[1rem]"
             />
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.05 }}
-              transition={{ duration: 1, delay: introDelay + 0.5 }}
+              transition={{ duration: 0.6, delay: introDelay + 0.2 }}
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 whitespace-nowrap font-[family-name:var(--font-script)] text-[38vw] leading-none normal-case"
             >
               {script}
@@ -137,7 +137,7 @@ const HeroArchPoster = ({
             <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center">
               {labelLeft && (
                 <div className="absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
-                  {letters(labelLeft, 0.35, 0.04)}
+                  {letters(labelLeft, 0.2, 0.03)}
                 </div>
               )}
               <div className="relative flex flex-col items-center justify-center">
@@ -147,14 +147,14 @@ const HeroArchPoster = ({
                     alt={title}
                     initial={{ opacity: 0, scale: 0.85 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
+                    transition={{ duration: 0.5, ease: EASE_OUT, delay: introDelay + 0.15 }}
                     className="h-24 sm:h-32 lg:h-44 w-auto max-w-[85vw] object-contain filter drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] brightness-110 contrast-120 saturate-110"
                   />
                 ) : (
                   <div style={fit} className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(clamp(1.625rem,4.4vw,4rem),var(--fit))] uppercase leading-[1.1] tracking-[-0.01em]">
                     {words.flatMap((word, wi) => [
                       <div key={wi} className="inline-block overflow-hidden whitespace-nowrap pb-[0.04em] align-top">
-                        {letters(word, 0.2 + wi * 0.12, 0.025)}
+                        {letters(word, 0.15 + wi * 0.08, 0.02)}
                       </div>,
                       wi < words.length - 1 ? " " : null,
                     ])}
@@ -164,7 +164,7 @@ const HeroArchPoster = ({
                   <motion.p
                     initial={{ clipPath: "inset(-30% 100% -30% 0%)" }}
                     animate={{ clipPath: "inset(-30% 0% -30% 0%)" }}
-                    transition={{ duration: 0.8, ease: EASE_RISE, delay: introDelay + 0.55 }}
+                    transition={{ duration: 0.5, ease: EASE_RISE, delay: introDelay + 0.35 }}
                     className="mt-[0.1em] self-end -rotate-6 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-none normal-case"
                   >
                     {script}
@@ -174,7 +174,7 @@ const HeroArchPoster = ({
                   <motion.p
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.65 }}
+                    transition={{ duration: 0.5, ease: EASE_OUT, delay: introDelay + 0.45 }}
                     className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-accent text-center drop-shadow"
                   >
                     {subtitle}
