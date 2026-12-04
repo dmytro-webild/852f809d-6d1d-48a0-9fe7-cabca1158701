@@ -88,7 +88,7 @@ const MetricsPlusCount = ({ title = "Villa Solenne in numbers", items = defaultI
               <motion.div initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.5 }} className="overflow-hidden pb-[0.08em]">
                 <motion.div
                   variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE_OUT, delay: index * 0.08 } } }}
-                  className="flex flex-wrap items-baseline justify-center gap-x-[0.3em] text-[length:clamp(2rem,1.2rem+2.9vw,3.5rem)] uppercase leading-[0.98] tracking-[-0.01em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+                  className="flex flex-wrap items-baseline justify-center gap-x-[0.3em] text-[length:clamp(2rem,1.2rem+2.9vw,3.5rem)] uppercase leading-[1.15] tracking-[-0.01em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
                 >
                   <CountUp value={item.value} prefix={item.prefix} suffix={item.suffix} play={play} delay={0.15 + index * 0.08} />
                   <p className="[overflow-wrap:anywhere]">

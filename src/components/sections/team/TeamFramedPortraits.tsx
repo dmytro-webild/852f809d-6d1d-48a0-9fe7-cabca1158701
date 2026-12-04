@@ -90,7 +90,7 @@ const TeamFramedPortraits = ({
                 <div className="overflow-hidden pb-[0.08em]">
                   <motion.h3
                     variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: (i % 4) * 0.08 } } }}
-                    className="text-[length:var(--text-h3)] [overflow-wrap:anywhere]"
+                    className="text-[length:var(--text-h3)] leading-[1.2] [overflow-wrap:anywhere]"
                   >
                     {item.name}
                   </motion.h3>
