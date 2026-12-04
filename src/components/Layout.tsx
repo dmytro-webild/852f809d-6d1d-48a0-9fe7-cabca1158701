@@ -80,7 +80,7 @@ export default function Layout() {
                   href: "/contact"
                 },
                 {
-                  text: "Instagram",
+                  text: "Facebook",
                   href: "#"
                 }
               ]
