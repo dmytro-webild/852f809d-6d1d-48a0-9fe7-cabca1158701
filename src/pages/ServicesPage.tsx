@@ -96,6 +96,40 @@ export default function ServicesPage() {
         </p>
       </section>
 
+      {/* Business Hours */}
+      <section className="px-6 py-4 max-w-4xl mx-auto">
+        <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/90 border border-white/20 shadow-xl text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-3">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Business Hours
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-6">
+            Salon Hours
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center">
+              <span className="text-xs uppercase tracking-widest text-white/70 font-semibold mb-1">Tuesday</span>
+              <span className="text-base font-bold text-white">9 am – 7 pm</span>
+            </div>
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center">
+              <span className="text-xs uppercase tracking-widest text-white/70 font-semibold mb-1">Wednesday</span>
+              <span className="text-base font-bold text-white">9 am – 4 pm</span>
+            </div>
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center">
+              <span className="text-xs uppercase tracking-widest text-white/70 font-semibold mb-1">Thursday</span>
+              <span className="text-base font-bold text-white">9 am – 7 pm</span>
+            </div>
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center">
+              <span className="text-xs uppercase tracking-widest text-white/70 font-semibold mb-1">Friday</span>
+              <span className="text-base font-bold text-white">9 am – 4 pm</span>
+            </div>
+          </div>
+          <p className="mt-4 text-xs sm:text-sm text-white/60 font-sans">
+            Saturday – Monday: Closed
+          </p>
+        </div>
+      </section>
+
       {/* Full Menu Grid */}
       <section className="px-6 py-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
@@ -152,7 +186,7 @@ export default function ServicesPage() {
           imageAlt="Inside of Hair Finale salon"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
-            { label: "Hours", value: "Tuesday - Saturday" },
+            { label: "Hours", value: "Tue & Thu 9am-7pm | Wed & Fri 9am-4pm" },
             { label: "Location", value: "432 Ridge Road West, Rochester, NY" },
             { label: "Established", value: "1969" }
           ]}
