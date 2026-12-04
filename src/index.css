@@ -59,7 +59,7 @@
   --gutter: clamp(1rem, 0.25rem + 3.2vw, 3rem);
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(5rem, 3.6rem + 5.6vw, 9rem);
+  --section-space: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
   --gap: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
   --grid-columns: 12;
 
@@ -73,7 +73,7 @@
   --dur-fast: 0.4s;
   --dur-base: 0.8s;
   --dur-slow: 1.2s;
-  --reveal-distance: 2rem;
+  --reveal-distance: 1.25rem;
 
 }
 

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { usePreloadImages } from "@/components/kit/kitMotion";
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Media from "@/components/kit/Media";
 
 type Testimonial = { quote: string; name: string; role?: string };
@@ -17,15 +17,19 @@ const DEFAULT_ITEMS: Testimonial[] = [
   { quote: "We came for three nights and stayed for a week. It felt like a house, not a hotel.", name: "Clara Weiss", role: "Guest from Vienna" },
 ];
 
-const Quote = ({ item, logoSrc }: { item: Testimonial; logoSrc?: string }) => {
+const Quote = ({ item, reduce, logoSrc }: { item: Testimonial; reduce: boolean; logoSrc?: string }) => {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
+
   return (
-    <figure className="mx-auto flex w-[var(--container)] flex-col items-center justify-center py-12 sm:py-16 text-center">
+    <figure ref={ref} className="mx-auto flex min-h-[70vh] w-[var(--container)] flex-col items-center justify-center py-[var(--section-space)] text-center">
       {logoSrc && (
         <div className="mb-6 flex justify-center items-center w-full max-w-[320px] mx-auto px-2">
           <img src={logoSrc} alt="Hair Finale" className="h-14 sm:h-16 lg:h-20 w-auto max-w-full max-h-24 object-contain filter drop-shadow" />
         </div>
       )}
-      <motion.div className="flex flex-col items-center">
+      <motion.div style={reduce ? undefined : { opacity }} className="flex flex-col items-center">
         {!logoSrc && (
           <svg aria-hidden="true" viewBox="0 0 32 24" className="mb-8 h-5 w-7 fill-current opacity-80">
             <path d="M0 24V14C0 6 4 1 12 0l1 3C8 4 6 7 6 11h6v13H0Zm19 0V14c0-8 4-13 12-14l1 3c-5 1-7 4-7 8h6v13H19Z" />
@@ -36,7 +40,7 @@ const Quote = ({ item, logoSrc }: { item: Testimonial; logoSrc?: string }) => {
             {item.quote}
           </p>
         </blockquote>
-        <figcaption className="mt-8 flex flex-col items-center gap-2">
+        <figcaption className="mt-10 flex flex-col items-center gap-2">
           <div aria-hidden="true" className="mb-2 h-px w-10 bg-current opacity-60" />
           <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">{item.name}</p>
           {item.role && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-75">{item.role}</p>}
@@ -53,23 +57,27 @@ const TestimonialPhotoQuote = ({
   logoSrc,
   ariaLabel = "Guest words",
 }: TestimonialPhotoQuoteProps) => {
+  const reduce = useReducedMotion() ?? false;
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef, "200%");
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel} className="relative bg-deep text-white py-16 sm:py-24 overflow-hidden">
-      {imageSrc && (
-        <>
-          <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-center" />
-          <div aria-hidden="true" className="absolute inset-0 bg-black/60" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
-        </>
-      )}
-      <div className="relative z-10">
+    <section ref={sectionRef} aria-label={ariaLabel} className="relative -mb-[70vh] text-white">
+      <div className="sticky top-0 h-svh overflow-hidden bg-deep">
+        {imageSrc && (
+          <>
+            <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-center" />
+            <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
+          </>
+        )}
+      </div>
+      <div className="relative -mt-[100svh]">
         {items.map((item, i) => (
-          <Quote key={i} item={item} logoSrc={logoSrc} />
+          <Quote key={i} item={item} reduce={reduce} logoSrc={logoSrc} />
         ))}
       </div>
+      <div aria-hidden="true" className="h-[40vh]" />
     </section>
   );
 };
