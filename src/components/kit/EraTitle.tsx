@@ -44,11 +44,15 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
     show: { clipPath: "inset(-30% -30% -30% -30%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: delay + 0.35 + lineCount * 0.08 } },
   };
 
+  const isH1 = as === "h1";
+  const headingSizeClass = isH1 ? "text-[length:var(--text-h1)]" : "text-[length:var(--text-h2)]";
+  const scriptSizeClass = isH1 ? "text-[length:calc(var(--text-h1)*0.62)]" : "text-[length:calc(var(--text-h2)*0.65)]";
+
   return (
     <div className={cn("flex w-full flex-col", align === "center" ? "items-center text-center" : "items-start text-left")}>
-      <motion.div className="relative" {...trigger}>
+      <motion.div className="relative max-w-full" {...trigger}>
         {words.length > 0 && (
-          <Tag aria-label={text} className={cn("text-[length:var(--text-h1)] [overflow-wrap:anywhere]", className)}>
+          <Tag aria-label={text} className={cn(headingSizeClass, "[overflow-wrap:anywhere] max-w-full", className)}>
             <div ref={wordsRef} aria-hidden="true">
               {words.flatMap((word, i) => [
                 <div key={i} data-word className="inline-block overflow-hidden pb-[0.08em] pr-[0.04em] align-top">
@@ -65,8 +69,9 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
           <motion.p
             aria-hidden={words.length ? true : undefined}
             className={cn(
-              "pointer-events-none font-[family-name:var(--font-script)] text-[length:calc(var(--text-h1)*0.62)] leading-none tracking-normal normal-case",
-              words.length ? "ml-auto mt-[0.1em] w-max -rotate-6 pr-[0.15em]" : "relative",
+              "pointer-events-none font-[family-name:var(--font-script)] leading-none tracking-normal normal-case",
+              scriptSizeClass,
+              words.length ? "ml-auto mt-[0.1em] max-w-full -rotate-6 pr-[0.15em]" : "relative",
               scriptClassName,
             )}
             variants={scriptVariants}
