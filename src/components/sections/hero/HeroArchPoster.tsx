@@ -31,14 +31,6 @@ const archAt = (W: number, top: number, width: number) => {
   return `inset(${top}px ${side}px 0px ${side}px round ${r}px ${r}px 0px 0px)`;
 };
 
-const FlowerMark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
-    {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((deg) => (
-      <line key={deg} x1="20" y1="4" x2="20" y2="36" stroke="currentColor" strokeWidth="1" transform={`rotate(${deg} 20 20)`} />
-    ))}
-  </svg>
-);
-
 const HeroArchPoster = ({
   title = "Villa Solenne",
   script = "Sitges",
@@ -142,14 +134,6 @@ const HeroArchPoster = ({
             >
               {script}
             </motion.p>
-            <motion.div
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT, delay: introDelay + 0.2 }}
-              className="absolute left-1/2 top-[2rem] -ml-[0.875rem] size-[1.75rem] lg:top-[2.5rem]"
-            >
-              <FlowerMark className="size-full" />
-            </motion.div>
             <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center">
               {labelLeft && (
                 <div className="absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block">
