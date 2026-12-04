@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
@@ -25,14 +25,16 @@ const NavbarSealCorner = ({
   cta = { text: "Book a stay", href: "#contact" },
   menuText = "Menu",
   closeText = "Close",
-  delay = 0,
+  delay = 2.2,
 }: NavbarSealCornerProps) => {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const ringId = useId();
   const { scrollYProgress } = useScroll();
   const percent = useTransform(scrollYProgress, (v) => String(Math.round(v * 100)).padStart(2, "0"));
   useMenuDialog(open, panelRef, () => setOpen(false));
+  const ring = `${brand} · ${brand} · `;
 
   return (
     <>
@@ -46,9 +48,24 @@ const NavbarSealCorner = ({
           {logoSrc ? (
             <img src={logoSrc} alt={brand} className="h-14 sm:h-16 lg:h-20 w-auto max-w-full object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] brightness-110 contrast-115" />
           ) : (
-            <span className="font-[family-name:var(--font-heading)] text-lg sm:text-xl font-semibold uppercase tracking-widest text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              {brand}
-            </span>
+            <div className="relative size-[4.5rem] text-white mix-blend-difference">
+              <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
+                <defs>
+                  <path id={ringId} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+                </defs>
+                <text fill="currentColor" className="text-[length:var(--text-label)] uppercase tracking-[0.3em]">
+                  <textPath href={`#${ringId}`} textLength="236">
+                    {ring}
+                  </textPath>
+                </text>
+              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1} className="absolute left-1/2 top-1/2 size-[1.25rem] -translate-x-1/2 -translate-y-1/2">
+                {[0, 45, 90, 135].map((deg) => (
+                  <path key={deg} d="M12 1 V23" transform={`rotate(${deg} 12 12)`} />
+                ))}
+                <circle cx="12" cy="12" r="3.2" />
+              </svg>
+            </div>
           )}
         </a>
       </motion.div>
