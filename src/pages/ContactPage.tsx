@@ -18,7 +18,7 @@ export default function ContactPage() {
           script="Appointments & Info"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
-            { label: "Hours", value: "Tue & Thu 9am-7pm | Wed & Fri 9am-4pm" },
+            { label: "Hours", value: "Tuesday - Saturday (Walk-ins upon availability)" },
             { label: "Location", value: "432 Ridge Road West, Rochester, NY 14615" },
             { label: "Established", value: "1969" }
           ]}

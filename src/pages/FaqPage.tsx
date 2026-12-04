@@ -46,7 +46,7 @@ export default function FaqPage() {
             },
             {
               title: "WHAT ARE YOUR OPERATING HOURS?",
-              description: "Hair Finale is open Tuesday through Friday (Tuesday & Thursday 9 am – 7 pm, Wednesday & Friday 9 am – 4 pm). We offer haircutting, styling, coloring, and waxing services."
+              description: "Hair Finale is open Tuesday through Saturday. We offer haircutting, styling, coloring, and waxing services."
             },
             {
               title: "WHAT STYLING PRODUCTS DO YOU USE?",
@@ -69,7 +69,7 @@ export default function FaqPage() {
           imageAlt="Hair Finale salon photo"
           details={[
             { label: "Phone", value: "(585) 225-3440" },
-            { label: "Hours", value: "Tue & Thu 9am-7pm | Wed & Fri 9am-4pm" },
+            { label: "Hours", value: "Tuesday - Saturday" },
             { label: "Location", value: "432 Ridge Road West, Rochester, NY" },
             { label: "Established", value: "1969" }
           ]}
