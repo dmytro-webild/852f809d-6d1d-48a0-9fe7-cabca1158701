@@ -61,6 +61,13 @@ export default function HomePage() {
               imageSrc: portraitImg,
               imageAlt: "Geraldine Fanale inside Hair Finale salon",
               imageClassName: "object-top"
+            },
+            {
+              name: "Cindy Caloritis",
+              role: "Master Stylist",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796443088232-zhm0mezb.png",
+              imageAlt: "Cindy Caloritis Master Stylist",
+              imageClassName: "object-top"
             }
           ]}
         />

@@ -29,6 +29,7 @@ const TeamFramedPortraits = ({
   script = "Stylist",
   items = [
     { name: "Geraldine Fanale", role: "Master Stylist & Owner" },
+    { name: "Cindy Caloritis", role: "Master Stylist" },
   ],
   logoSrc,
   subtitle,
@@ -67,7 +68,9 @@ const TeamFramedPortraits = ({
           "mx-auto mt-[clamp(3rem,6vw,5rem)]",
           items.length === 1
             ? "flex justify-center max-w-md mx-auto"
-            : "grid max-w-[64rem] grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3 xl:grid-cols-4"
+            : items.length === 2
+            ? "grid grid-cols-1 sm:grid-cols-2 gap-x-[var(--gap,2rem)] gap-y-[clamp(2rem,4vw,3.5rem)] max-w-2xl mx-auto justify-items-center"
+            : "grid max-w-[64rem] grid-cols-1 sm:grid-cols-2 gap-x-[var(--gap,2rem)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3 xl:grid-cols-4 justify-items-center"
         )}>
           {items.map((item, i) => (
             <li key={i} className="flex min-w-0 flex-col gap-4 w-full max-w-sm">
