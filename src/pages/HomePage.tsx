@@ -67,8 +67,7 @@ export default function HomePage() {
               role: "Master Stylist",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MvFCA4ONycQKjM5nCwQ88BBhI0/uploaded-1796443088232-zhm0mezb.png?_wi=2",
               imageAlt: "Cindy Caloritis Master Stylist",
-              imageClassName: "object-[center_25%]",
-              className: "sm:translate-y-8 sm:mt-6 mt-4"
+              imageClassName: "object-top"
             }
           ]}
         />

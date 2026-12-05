@@ -9,7 +9,7 @@ import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Person = { name: string; role?: string; imageSrc?: string; imageAlt?: string; imageClassName?: string; className?: string };
+type Person = { name: string; role?: string; imageSrc?: string; imageAlt?: string; imageClassName?: string };
 
 type TeamFramedPortraitsProps = {
   title?: string;
@@ -29,7 +29,7 @@ const TeamFramedPortraits = ({
   script = "Stylist",
   items = [
     { name: "Geraldine Fanale", role: "Master Stylist & Owner" },
-    { name: "Cindy Caloritis", role: "Master Stylist", className: "sm:mt-10 mt-6" },
+    { name: "Cindy Caloritis", role: "Master Stylist" },
   ],
   logoSrc,
   subtitle,
@@ -73,7 +73,7 @@ const TeamFramedPortraits = ({
             : "grid max-w-[64rem] grid-cols-1 sm:grid-cols-2 gap-x-[var(--gap,2rem)] gap-y-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3 xl:grid-cols-4 justify-items-center"
         )}>
           {items.map((item, i) => (
-            <li key={i} className={cn("flex min-w-0 flex-col gap-4 w-full max-w-sm", item.className)}>
+            <li key={i} className="flex min-w-0 flex-col gap-4 w-full max-w-sm">
               {item.imageSrc ? (
                 <div className="border border-border p-2">
                   <EraArchWindow className="aspect-[3/4] w-full">
